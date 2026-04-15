@@ -1,0 +1,351 @@
+---
+import site from '../data/site.json';
+---
+
+<section class="il-section" id="infos-livraison">
+  <div class="il-inner">
+
+    <div class="il-grid">
+
+      <!-- ── Colonne gauche : Livraison ── -->
+      <div class="il-col-left">
+        <div class="il-col-eyebrow">🛵 Livraison Gratuite</div>
+        <h2 class="il-col-title">On Livre Chez Vous</h2>
+
+        <!-- Key facts -->
+        <div class="il-facts">
+          <div class="il-fact">
+            <span class="il-fact-num">7j/7</span>
+            <span class="il-fact-label">Livraison</span>
+          </div>
+          <div class="il-fact-sep"></div>
+          <div class="il-fact">
+            <span class="il-fact-num">{site.delivery.minimum}€</span>
+            <span class="il-fact-label">Minimum</span>
+          </div>
+          <div class="il-fact-sep"></div>
+          <div class="il-fact">
+            <span class="il-fact-num">~30'</span>
+            <span class="il-fact-label">Délai moyen</span>
+          </div>
+        </div>
+
+        <!-- Zones preview -->
+        <p class="il-zones-label">Zones desservies</p>
+        <div class="il-zones-wrap">
+          {site.zones.slice(0, 8).map((z: string) => (
+            <span class="il-zone-chip">{z}</span>
+          ))}
+          <a href="/livraison-contact#zones" class="il-zone-chip il-zone-chip--more">
+            +{site.zones.length - 8} zones →
+          </a>
+        </div>
+
+        <!-- Paiements -->
+        <div class="il-payments">
+          <span class="il-pay-tag">💳 CB</span>
+          <span class="il-pay-tag">💵 Espèces</span>
+          <span class="il-pay-tag">🍽️ Tickets Resto</span>
+        </div>
+
+        <!-- CTA -->
+        <a href="/livraison-contact" class="il-cta" id="il-cta-info">
+          Toutes les infos livraison →
+        </a>
+      </div>
+
+      <!-- ── Colonne droite : Adresse + Map ── -->
+      <div class="il-col-right">
+        <div class="il-col-eyebrow">📍 Nous Trouver</div>
+        <h2 class="il-col-title">Restaurant</h2>
+
+        <div class="il-address">
+          <p class="il-address-main">{site.address.street}</p>
+          <p class="il-address-sub">{site.address.complement}</p>
+          <p class="il-address-city">{site.address.zip} {site.address.city}</p>
+        </div>
+
+        <!-- Google Maps iframe — thème sombre inversé -->
+        <div class="il-map-shell">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.1159400493834!2d1.9031179767558988!3d48.85599950087441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e69aa4e1fa8e77%3A0x8baa76c9cfd255e1!2sPizza%20Vito!5e0!3m2!1sfr!2sfr!4v1774436340312!5m2!1sfr!2sfr"
+            width="100%"
+            height="220"
+            style="border:0; display:block; filter: invert(0.88) hue-rotate(195deg) saturate(0.7) brightness(0.78);"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Pizza Vito sur Google Maps"
+            class="il-iframe"
+          ></iframe>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Pizza+Vito+4+Avenue+des+Crespières+78650+Beynes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="il-map-cta-btn"
+            id="il-map-btn"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+            </svg>
+            Itinéraire Google Maps
+          </a>
+        </div>
+
+        <!-- Horaires rapides -->
+        <div class="il-hours">
+          <div class="il-hours-row">
+            <span class="il-hours-period">🌞 Midi</span>
+            <span class="il-hours-time">11h00 – 14h30</span>
+            <span class="il-hours-note">(sf dim. &amp; lun.)</span>
+          </div>
+          <div class="il-hours-row">
+            <span class="il-hours-period">🌙 Soir</span>
+            <span class="il-hours-time">18h00 – 22h30</span>
+            <span class="il-hours-note">7j/7</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .il-section {
+    background: #1E1E1E;
+    padding: 5rem 1.5rem 5.5rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .il-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Grid 2 colonnes */
+  .il-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  @media (min-width: 900px) {
+    .il-grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  }
+
+  /* Eyebrow / title */
+  .il-col-eyebrow {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.2em;
+    color: #E63946;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .il-col-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    color: #fff;
+    font-weight: 400;
+    margin: 0 0 2rem;
+    line-height: 1.1;
+  }
+
+  /* Facts strip */
+  .il-facts {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 1.1rem 1.5rem;
+  }
+  .il-fact { display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; }
+  .il-fact-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: #f4c84d;
+    line-height: 1;
+  }
+  .il-fact-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.38);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+  .il-fact-sep { width: 1px; height: 2.5rem; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+
+  /* Zones */
+  .il-zones-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 0.75rem;
+  }
+  .il-zones-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .il-zone-chip {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .il-zone-chip--more {
+    color: #E63946;
+    border-color: rgba(230,57,70,0.3);
+    background: rgba(230,57,70,0.07);
+    font-weight: 700;
+  }
+  .il-zone-chip--more:hover {
+    background: rgba(230,57,70,0.15);
+    border-color: rgba(230,57,70,0.5);
+  }
+
+  /* Payments */
+  .il-payments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .il-pay-tag {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+  }
+
+  /* CTA */
+  .il-cta {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(230,57,70,0.15);
+    border: 1.5px solid rgba(230,57,70,0.4);
+    padding: 0.65rem 1.4rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .il-cta:hover {
+    background: #E63946;
+    border-color: #E63946;
+  }
+
+  /* Right column — address */
+  .il-address {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .il-address-main {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.72);
+    font-weight: 600;
+  }
+  .il-address-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.38);
+    font-style: italic;
+  }
+  .il-address-city {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* Map shell */
+  .il-map-shell {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1.25rem;
+    position: relative;
+    background: #1a1a1a;
+  }
+
+  .il-iframe {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: none;
+  }
+
+  .il-map-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.75);
+    background: #242424;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 0.7rem 1rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .il-map-cta-btn svg { width: 0.9rem; height: 0.9rem; color: #E63946; stroke: #E63946; }
+  .il-map-cta-btn:hover { background: rgba(230,57,70,0.12); color: #fff; }
+
+  /* Hours */
+  .il-hours { display: flex; flex-direction: column; gap: 0.5rem; }
+  .il-hours-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+  }
+  .il-hours-period {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    min-width: 4rem;
+    flex-shrink: 0;
+  }
+  .il-hours-time {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+  }
+  .il-hours-note {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.28);
+    white-space: nowrap;
+  }
+</style>

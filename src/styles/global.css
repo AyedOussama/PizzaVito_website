@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/* ============================================
+   TAILWIND V4 — THEME CONFIGURATION
+   Design System: "The Contemporary Heirloom"
+   ============================================ */
+
+@theme {
+  /* --- Colors --- */
+  --color-primary: #C0392B;
+  --color-primary-deep: #9e2016;
+  --color-gold: #D4A017;
+  --color-gold-dark: #795900;
+  --color-surface: #fff9ef;
+  --color-surface-low: #f5ecd7;
+  --color-surface-card: #fffdf7;
+  --color-charcoal: #1A1A1A;
+  --color-espresso: #3B2518;
+  --color-cocoa: #2E1F14;
+  --color-on-surface: #1F1B0F;
+  --color-muted: #6B5E4E;
+
+  /* --- Font Families --- */
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-lato: "Lato", system-ui, sans-serif;
+  --font-dancing: "Dancing Script", cursive;
+  --font-bebas: "Bebas Neue", Impact, sans-serif;
+  --font-dm-serif: "DM Serif Display", Georgia, serif;
+
+  /* --- Dark page backgrounds --- */
+  --color-dark-page: #141414;
+  --color-dark-section: #1A1A1A;
+  --color-dark-card: #242424;
+  --color-dark-alt: #1E1E1E;
+  --color-accent-red: #E63946;
+
+  /* --- Shadows (warm candlelight, never #000) --- */
+  --shadow-sm: 0 2px 8px rgba(31, 27, 15, 0.06);
+  --shadow-md: 0 8px 30px rgba(31, 27, 15, 0.10);
+  --shadow-lg: 0 20px 50px rgba(31, 27, 15, 0.12);
+  --shadow-xl: 0 30px 80px rgba(31, 27, 15, 0.14);
+}
+
+/* ============================================
+   CSS CUSTOM PROPERTIES — TYPOGRAPHY SCALE
+   ============================================ */
+
+:root {
+  --text-display:    clamp(2.5rem, 6vw, 5rem);
+  --text-hero-sub:   clamp(1rem, 2vw, 1.35rem);
+  --text-section:    clamp(1.95rem, 4vw, 3rem);
+  --text-card-title: clamp(1rem, 1.5vw, 1.2rem);
+  --text-body:       clamp(0.875rem, 1vw, 1rem);
+  --text-price:      clamp(1rem, 2vw, 1.35rem);
+  --text-small:      0.8rem;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-lato);
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mobile bottom bar spacing */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 4rem;
+  }
+}
+
+/* ============================================
+   NOISE TEXTURE — Tactile paper feel
+   ============================================ */
+
+.noise-texture {
+  position: relative;
+}
+
+.noise-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.noise-texture > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   SALSA GRADIENT
+   ============================================ */
+
+.salsa-gradient {
+  background: linear-gradient(135deg, #C0392B 0%, #9e2016 100%);
+}
+
+/* ============================================
+   GHOST BORDER — Accessibility-safe delimiter
+   ============================================ */
+
+.ghost-border {
+  outline: 1px solid rgba(31, 27, 15, 0.10);
+  outline-offset: -1px;
+}
+
+.ghost-border-light {
+  outline: 1px solid rgba(255, 255, 255, 0.15);
+  outline-offset: -1px;
+}
+
+/* ============================================
+   ANIMATIONS — @keyframes
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+@keyframes levitate {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.5); opacity: 0.6; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-levitate {
+  animation: levitate 3s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.font-bebas { font-family: var(--font-bebas); }
+.font-dm-serif { font-family: var(--font-dm-serif); }
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100%); }
+}
+
+/* Animation utility classes */
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease both;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease both;
+}
+
+.animate-bounce-slow {
+  animation: bounce 2s infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+
+/* ============================================
+   ACCESSIBILITY — Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   FOCUS STYLES — Gold ring for accessibility
+   ============================================ */
+
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ============================================
+   SKIP LINK
+   ============================================ */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-charcoal);
+  color: white;
+  font-family: var(--font-lato);
+  font-weight: 700;
+  border-radius: 0 0 0.375rem 0.375rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================================
+   UTILITY — Line clamp
+   ============================================ */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}

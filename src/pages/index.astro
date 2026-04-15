@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PromoCarousel from '../components/PromoCarousel.astro';
+import SpecialitesGrid from '../components/SpecialitesGrid.astro';
+import BestSellers from '../components/BestSellers.astro';
+import MenusPreview from '../components/MenusPreview.astro';
+import InfosLivraison from '../components/InfosLivraison.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileBar from '../components/StickyMobileBar.astro';
+---
+
+<BaseLayout
+  title="Pizza Vito — Pizzeria Artisanale · Livraison Gratuite 7j/7 · Beynes (78)"
+  description="Pizza Vito à Beynes : 39 pizzas artisanales, livraison gratuite 7j/7. Burgers, tacos, salades. Commandez au 01 30 43 36 71."
+>
+  <Header />
+  <main style="background:#141414;">
+    <Hero />
+    <PromoCarousel />
+    <SpecialitesGrid />
+    <BestSellers />
+    <MenusPreview />
+    <InfosLivraison />
+  </main>
+  <Footer />
+  <StickyMobileBar />
+</BaseLayout>

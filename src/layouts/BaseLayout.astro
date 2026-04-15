@@ -1,0 +1,83 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Pizza Vito — Livraison et Vente à Emporter à Beynes (78)",
+  description = "Pizza Vito à Beynes : 39 pizzas artisanales, livraison gratuite 7j/7. Ouvert midi et soir. Commandez au 01 30 43 36 71."
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content="pizza beynes, livraison pizza 78, pizza vito, pizza artisanale yvelines" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pizza Vito — Beynes (78)" />
+  <meta property="og:description" content="39 recettes artisanales, livraison gratuite 7j/7 à Beynes et alentours." />
+  <meta property="og:image" content="/images/hero-pizza.jpg" />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Google Fonts: Playfair Display, Lato, Dancing Script, Bebas Neue, DM Serif Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400;700&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Structured Data Schema.org -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Pizza Vito",
+      "telephone": "+33130433671",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4 Avenue des Crespières",
+        "addressLocality": "Beynes",
+        "postalCode": "78650",
+        "addressCountry": "FR"
+      },
+      "openingHours": ["Mo-Su 11:00-14:30", "Mo-Su 18:00-22:30"],
+      "servesCuisine": "Italian",
+      "priceRange": "€€",
+      "url": "https://www.pizzavito78.com"
+    }
+  </script>
+</head>
+<body class="bg-surface font-lato text-on-surface">
+  <!-- Skip Link -->
+  <a href="#menu" class="skip-link">Aller au contenu principal</a>
+
+  <slot />
+
+  <!-- AOS Init -->
+  <script is:inline src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script is:inline>
+    AOS.init({
+      duration: 600,
+      once: true,
+      easing: 'ease-out',
+    });
+  </script>
+</body>
+</html>

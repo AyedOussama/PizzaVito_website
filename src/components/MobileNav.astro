@@ -1,0 +1,88 @@
+---
+---
+
+<div
+  id="mobile-nav"
+  class="fixed inset-0 z-[60] salsa-gradient translate-x-full transition-transform duration-300 ease-in-out mobile-nav-panel"
+  aria-hidden="true"
+  role="dialog"
+  aria-label="Menu de navigation mobile"
+>
+  <div class="flex flex-col items-center justify-center h-full px-8 relative">
+    <!-- Close Button -->
+    <button
+      id="close-nav-btn"
+      class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-white text-3xl"
+      aria-label="Fermer le menu"
+    >
+      ✕
+    </button>
+
+    <!-- Logo -->
+    <p class="font-playfair font-bold text-white text-3xl mb-12">Pizza Vito</p>
+
+    <!-- Navigation Links -->
+    <nav class="flex flex-col items-center gap-6">
+      <a href="#offres" data-nav-section="offres" class="mobile-nav-link font-playfair text-white text-2xl opacity-0" style="animation-delay: 0.1s;">Nos Offres</a>
+      <a href="#menu" data-nav-section="menu" class="mobile-nav-link font-playfair text-white text-2xl opacity-0" style="animation-delay: 0.2s;">Nos Pizzas</a>
+      <a href="#formules" data-nav-section="formules" class="mobile-nav-link font-playfair text-white text-2xl opacity-0" style="animation-delay: 0.3s;">Nos Menus</a>
+      <a href="#livraison" data-nav-section="livraison" class="mobile-nav-link font-playfair text-white text-2xl opacity-0" style="animation-delay: 0.4s;">Livraison</a>
+      <a href="#contact" data-nav-section="contact" class="mobile-nav-link font-playfair text-white text-2xl opacity-0" style="animation-delay: 0.5s;">Contact</a>
+    </nav>
+
+    <!-- Phone Numbers -->
+    <div class="mt-12 flex flex-col items-center gap-3">
+      <a href="tel:0130433671" class="font-lato text-white text-lg" aria-label="Appeler le 01 30 43 36 71">
+        📞 01 30 43 36 71
+      </a>
+      <a href="tel:0130609424" class="font-lato text-white text-lg" aria-label="Appeler le 01 30 60 94 24">
+        📞 01 30 60 94 24
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const mobileNav = document.getElementById('mobile-nav');
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const closeNavBtn = document.getElementById('close-nav-btn');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function openNav() {
+    mobileNav.classList.remove('translate-x-full');
+    mobileNav.classList.add('translate-x-0');
+    mobileNav.setAttribute('aria-hidden', 'false');
+    hamburgerBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    // Animate links
+    mobileNavLinks.forEach(link => {
+      link.classList.add('animate-fadeIn');
+    });
+  }
+
+  function closeNav() {
+    mobileNav.classList.remove('translate-x-0');
+    mobileNav.classList.add('translate-x-full');
+    mobileNav.setAttribute('aria-hidden', 'true');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    mobileNavLinks.forEach(link => {
+      link.classList.remove('animate-fadeIn');
+      link.style.opacity = '0';
+    });
+  }
+
+  hamburgerBtn.addEventListener('click', openNav);
+  closeNavBtn.addEventListener('click', closeNav);
+  mobileNavLinks.forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+</script>
+
+<style>
+  @media (min-width: 1024px) {
+    .mobile-nav-panel {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,408 @@
+---
+const pathname = Astro.url?.pathname ?? '/';
+const navLinks = [
+  { href: '/',                   label: 'Accueil' },
+  { href: '/offres',             label: 'Nos Offres' },
+  { href: '/carte',              label: 'Notre Carte' },
+  { href: '/livraison-contact',  label: 'Livraison & Contact' },
+];
+---
+
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <nav class="header-nav">
+
+    <!-- Logo -->
+    <a href="/" class="header-logo" aria-label="Pizza Vito — Accueil">
+      <img src="/images/caractere1.webp" alt="Mascotte Pizza Vito" class="header-logo-image" loading="eager" decoding="async" />
+      <span class="header-logo-text">Pizza Vito</span>
+      <img src="/images/chef-mascot.png" alt="Chef Pizza Vito" class="header-logo-image header-logo-image-secondary" loading="eager" decoding="async" />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="header-center-nav">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class={`nav-link font-lato text-lg font-medium ${pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href)) ? 'is-active' : ''}`}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <!-- Right Side (Status + Phones) -->
+    <div class="header-right-section">
+      <!-- Store Status -->
+      <div class="header-status" aria-label="Statut du restaurant">
+        <span class="header-status-dot" id="header-status-dot"></span>
+        <span id="header-status-text" class="header-status-text">Vérification...</span>
+      </div>
+
+      <!-- Phone Numbers (desktop) -->
+      <div class="header-phone-numbers">
+        <a href="tel:0130433671" class="header-phone-link" aria-label="Appeler le 01 30 43 36 71">
+          <svg class="header-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>01 30 43 36 71</span>
+        </a>
+        <a href="tel:0130609424" class="header-phone-link" aria-label="Appeler le 01 30 60 94 24">
+          <svg class="header-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>01 30 60 94 24</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      id="hamburger-btn"
+      class="header-menu-toggle"
+      aria-label="Ouvrir le menu de navigation"
+      aria-expanded="false"
+    >
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class={`mobile-nav-item ${pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href)) ? 'is-active' : ''}`}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="mobile-phones">
+        <a href="tel:0130433671" class="mobile-phone-btn">📞 01 30 43 36 71</a>
+        <a href="tel:0130609424" class="mobile-phone-btn">📞 01 30 60 94 24</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.getElementById('site-header');
+    const btn = document.getElementById('hamburger-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const lines = btn.querySelectorAll('.ham-line');
+    let open = false;
+
+    // ----- STATUS DU RESTAURANT -----
+    function updateHeaderRestaurantStatus() {
+      const options = { timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' };
+      const parisDateString = new Date().toLocaleString("en-US", {timeZone: "Europe/Paris"});
+      const now = new Date(parisDateString);
+
+      const day = now.getDay();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const time = h * 60 + m;
+
+      const midiOpen  = 11 * 60;
+      const midiClose = 14 * 60 + 30;
+      const soirOpen  = 18 * 60;
+      const soirClose = 22 * 60 + 30;
+
+      const isMidi = time >= midiOpen && time < midiClose;
+      const isSoir = time >= soirOpen && time < soirClose;
+      
+      const isMidiClosed = (day === 0 || day === 1);
+
+      let isOpen = false;
+      let statusText = '';
+
+      if (isSoir) {
+        isOpen = true;
+        statusText = 'Ouvert · Jusqu\'à 22h30';
+      } else if (isMidi && !isMidiClosed) {
+        isOpen = true;
+        statusText = 'Ouvert · Jusqu\'à 14h30';
+      } else if (!isSoir && time < soirOpen) {
+        statusText = 'Fermé · Ouvre à 18h00';
+      } else if (isMidiClosed && isMidi) {
+        statusText = 'Fermé ce midi · Ouvre à 18h00';
+      } else {
+        statusText = 'Fermé · Ouvre à 11h00';
+      }
+
+      const dot = document.getElementById('header-status-dot');
+      const txt = document.getElementById('header-status-text');
+      
+      if (dot && txt) {
+        if (isOpen) {
+          dot.classList.add('dot-open');
+          dot.classList.remove('dot-closed');
+        } else {
+          dot.classList.add('dot-closed');
+          dot.classList.remove('dot-open');
+        }
+        txt.textContent = statusText;
+      }
+    }
+    
+    updateHeaderRestaurantStatus();
+    setInterval(updateHeaderRestaurantStatus, 60000);
+    // ---------------------------------
+
+    function updateHeader() {
+      if (window.scrollY > 60) {
+        header.classList.add('header-scrolled');
+      } else {
+        header.classList.remove('header-scrolled');
+      }
+    }
+
+    function toggleMenu() {
+      open = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.classList.toggle('is-open', open);
+      lines[0].classList.toggle('line-open-0', open);
+      lines[1].classList.toggle('line-open-1', open);
+      lines[2].classList.toggle('line-open-2', open);
+    }
+
+    btn.addEventListener('click', toggleMenu);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (open) toggleMenu(); }));
+
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+  });
+</script>
+
+<style>
+  /* ── Base header ── */
+  #site-header {
+    background: linear-gradient(135deg, rgba(158,32,22,0.95) 0%, rgba(20,20,20,0.92) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  #site-header.header-scrolled {
+    background: linear-gradient(135deg, #C0392B 0%, #9e2016 100%);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  }
+
+  /* ── Nav layout ── */
+  .header-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 5rem;
+    padding: 0 1.5rem;
+    width: 100%;
+  }
+
+  /* ── Logo ── */
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .header-logo-image { width: 3rem; height: 3rem; object-fit: contain; }
+  .header-logo-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #c7221b;
+    -webkit-text-stroke: 1.3px #f4c84d;
+    text-shadow: 0 0 10px rgba(244,200,77,0.4), 0 3px 8px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+
+  /* ── Desktop nav ── */
+  .header-center-nav {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    align-items: center;
+    gap: 2rem;
+    z-index: 1;
+  }
+
+  /* ── Right Section ── */
+  .header-right-section {
+    display: none;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  /* ── Status Indicator ── */
+  .header-status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-right: 1.25rem;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .header-status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .header-status-dot.dot-open {
+    background: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34,197,94,0.25);
+  }
+  .header-status-dot.dot-closed {
+    background: #ef4444;
+    box-shadow: 0 0 0 2px rgba(239,68,68,0.25);
+  }
+  .header-status-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.95);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── Phone numbers ── */
+  .header-phone-numbers {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+  .header-phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f4c84d;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .header-phone-link:hover { color: #fff; }
+  .header-phone-svg { width: 0.8rem; height: 0.8rem; flex-shrink: 0; }
+
+  /* ── Nav link styles ── */
+  :global(.nav-link) {
+    color: rgba(255,255,255,0.78);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+    padding-bottom: 2px;
+  }
+  :global(.nav-link::after) {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 2px;
+    background: #f4c84d;
+    border-radius: 2px;
+    transition: width 0.25s ease;
+  }
+  :global(.nav-link:hover) { color: #f4c84d; }
+  :global(.nav-link:hover::after) { width: 100%; }
+  :global(.nav-link.is-active) { color: #fff; }
+  :global(.nav-link.is-active::after) { width: 100%; }
+
+  /* ── Hamburger ── */
+  .header-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    gap: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ham-line {
+    display: block;
+    width: 1.3rem;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+  .line-open-0 { transform: translateY(7px) rotate(45deg); }
+  .line-open-1 { opacity: 0; }
+  .line-open-2 { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── Mobile drawer ── */
+  .mobile-drawer {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: rgba(18,18,18,0.98);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .mobile-drawer.is-open { max-height: 24rem; }
+  .mobile-drawer-inner { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+
+  .mobile-nav-item {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.78);
+    text-decoration: none;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.2s;
+  }
+  .mobile-nav-item:hover, .mobile-nav-item.is-active { color: #f4c84d; }
+  .mobile-nav-item:last-of-type { border-bottom: none; }
+
+  .mobile-phones { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .mobile-phone-btn {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f4c84d;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    background: rgba(244,200,77,0.08);
+    border: 1px solid rgba(244,200,77,0.2);
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .mobile-phone-btn:hover { background: rgba(244,200,77,0.15); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 639px) {
+    .header-nav { height: 4.5rem; padding: 0 1rem; }
+    .header-logo-image { width: 2.2rem; height: 2.2rem; }
+    .header-logo-image-secondary { display: block; width: 2.2rem; height: 2.2rem; }
+    .header-logo-text { font-size: 1.4rem; }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .header-logo-image { width: 2.6rem; height: 2.6rem; }
+    .header-logo-image-secondary { display: block; }
+    .header-logo-text { font-size: 1.8rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .header-nav { height: 5.5rem; padding: 0 2.5rem; }
+    .header-logo-image, .header-logo-image-secondary { width: 3.2rem; height: 3.2rem; }
+    .header-logo-text { font-size: 2.3rem; }
+    .header-center-nav { display: flex; }
+    .header-right-section { display: flex; }
+    .header-menu-toggle { display: none; }
+    .mobile-drawer { display: none; }
+  }
+</style>

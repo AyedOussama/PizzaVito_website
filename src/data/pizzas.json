@@ -1,0 +1,509 @@
+[
+  {
+    "id": 1,
+    "name": "Margherita",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, origan",
+    "prices": {
+      "junior": 9.5,
+      "senior": 11.5,
+      "mega": 17.5
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 2,
+    "name": "Napolitaine",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, anchois, câpres, olives",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 3,
+    "name": "Calzone (soufflée)",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, double mozzarella, jambon, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 4,
+    "name": "Campione",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, viande hachée, champignons, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 5,
+    "name": "Princesse",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, jambon, œuf, parmesan",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 6,
+    "name": "Reine",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, double mozzarella, jambon, champignons",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 7,
+    "name": "Paysanne",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, lardons, champignons, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 8,
+    "name": "Orientale",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, merguez, poivrons, oignons, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 9,
+    "name": "Boursin",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, viande hachée, Boursin, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 10,
+    "name": "Neptune",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, thon, olives, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 11,
+    "name": "Mexicaine",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, viande hachée, merguez, poivrons, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 12,
+    "name": "4 Jambons",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, chorizo, jambon, pepperoni, lardons",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 13,
+    "name": "4 Fromages",
+    "sauce": "tomate",
+    "ingredients": "S. tomate ou crème fraîche, mozzarella, assortiment 4 fromages",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 14,
+    "name": "Kebab",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, viande kebab, oignons, poivrons, olives",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 15,
+    "name": "4 Saisons",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, jambon, champignons, artichauts, poivrons, olives",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 16,
+    "name": "Pavarotti",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, jambon, oignons, fromage de chèvre",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 17,
+    "name": "Cannibale",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, viande hachée, chorizo, merguez, oignons",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 18,
+    "name": "Végétarienne",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, champignons, poivrons, tomate fraîche, pommes de terre, olives",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 19,
+    "name": "Hawaïenne",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, jambon, ananas",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 20,
+    "name": "Royale",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, poulet, viande hachée, merguez",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": true,
+    "isChefSpecial": false
+  },
+  {
+    "id": 21,
+    "name": "Américaine",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, viande hachée, bacon, cheddar, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 22,
+    "name": "Del Mare",
+    "sauce": "tomate",
+    "ingredients": "S. tomate, mozzarella, fruits de mer, persillade, oignon, citron",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": true,
+    "isChefSpecial": false
+  },
+  {
+    "id": 23,
+    "name": "Du Val",
+    "sauce": "barbecue",
+    "ingredients": "S. barbecue, mozzarella, chicken tikka, bacon, cheddar, œuf",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 24,
+    "name": "Vito",
+    "sauce": "barbecue",
+    "ingredients": "S. barbecue, mozzarella, viande hachée, chorizo, pepperoni, cheddar",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 25,
+    "name": "Buffalo",
+    "sauce": "barbecue",
+    "ingredients": "S. barbecue, mozzarella, viande hachée, chorizo, poivrons, oignons",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 26,
+    "name": "La Burger",
+    "sauce": "barbecue",
+    "ingredients": "S. biggy, mozzarella, viande hachée, bacon, cheddar",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 27,
+    "name": "Spicy Dallas",
+    "sauce": "barbecue",
+    "ingredients": "S. chili thaï, mozzarella, viande hachée, chorizo, oignons",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 28,
+    "name": "Blanche Neige",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, poulet, pommes de terre, fromage de chèvre",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 29,
+    "name": "Raclette",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, lardons, pommes de terre, oignons, fromage à raclette",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 30,
+    "name": "Savoyarde",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, jambon ou lardons, oignons, pomme de terre, reblochon",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 31,
+    "name": "Rimini",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, poulet, viande hachée, Boursin",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 32,
+    "name": "Taj Mahal",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, curry, mozzarella, poulet, champignons, olives, oignons",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 33,
+    "name": "Parisienne",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, jambon, champignons, pomme de terre, boursin",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 34,
+    "name": "Buffalina",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, boule de mozza buffal, tomates cerise, roquette, parmesan",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 35,
+    "name": "La Beynoise",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, chèvre, miel, poulet ou lardons ou viande hachée",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 36,
+    "name": "Fermière",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, poulet, pomme de terre",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": true,
+    "isChefSpecial": false
+  },
+  {
+    "id": 37,
+    "name": "La Gauloise",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, jambon, oignons, tomate fraîche, bleu d'auvergne",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": false,
+    "isChefSpecial": false
+  },
+  {
+    "id": 38,
+    "name": "Venezia",
+    "sauce": "creme",
+    "ingredients": "C. fraîche, mozzarella, saumon fumé, citron",
+    "prices": {
+      "junior": 13,
+      "senior": 18,
+      "mega": 24
+    },
+    "isNew": false,
+    "isChefSpecial": true
+  },
+  {
+    "id": 39,
+    "name": "La Pizza du Mois",
+    "sauce": "tomate",
+    "ingredients": "Chaque mois une nouvelle recette et une nouvelle pizza",
+    "prices": {
+      "junior": 11,
+      "senior": 16,
+      "mega": 22
+    },
+    "isNew": true,
+    "isChefSpecial": true
+  }
+]

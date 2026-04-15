@@ -1,0 +1,94 @@
+---
+---
+
+<div class="sticky-mobile-bar" id="sticky-mobile-bar" aria-label="Navigation rapide">
+  <a href="/carte" class="smb-btn smb-btn--carte" id="smb-carte">
+    🍕 La Carte
+  </a>
+  <a href="tel:0130433671" class="smb-btn smb-btn--call" id="smb-call">
+    📞 Appeler
+  </a>
+</div>
+
+<script is:inline>
+  (function() {
+    const bar = document.getElementById('sticky-mobile-bar');
+    if (!bar) return;
+
+    // On accueil: apparaît après 200px de scroll. Sur les autres pages: toujours visible.
+    const isHome = window.location.pathname === '/';
+
+    if (!isHome) {
+      bar.classList.add('is-visible');
+      return;
+    }
+
+    function updateBar() {
+      if (window.scrollY > 200) {
+        bar.classList.add('is-visible');
+      } else {
+        bar.classList.remove('is-visible');
+      }
+    }
+
+    window.addEventListener('scroll', updateBar, { passive: true });
+    updateBar();
+  })();
+</script>
+
+<style>
+  .sticky-mobile-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: stretch;
+    background: #1A1A1A;
+    border-top: 1px solid #3A3A3A;
+    height: 3.75rem;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+
+  .sticky-mobile-bar.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .smb-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .smb-btn--carte {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border-right: 1px solid #3A3A3A;
+  }
+  .smb-btn--carte:hover { color: #f4c84d; background: rgba(255,255,255,0.05); }
+
+  .smb-btn--call {
+    background: #E63946;
+    color: #fff;
+  }
+  .smb-btn--call:hover { background: #C0392B; }
+
+  /* Only show on mobile */
+  @media (min-width: 768px) {
+    .sticky-mobile-bar { display: none; }
+  }
+</style>

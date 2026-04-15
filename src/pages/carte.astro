@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import CarteComplete from '../components/CarteComplete.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileBar from '../components/StickyMobileBar.astro';
+---
+
+<BaseLayout
+  title="La Carte — Pizza Vito · 39 Pizzas + Burgers, Tacos, Salades · Beynes (78)"
+  description="Découvrez toute la carte de Pizza Vito à Beynes : 39 pizzas artisanales, burgers, tacos à la lyonnaise, paninis, salades, desserts. Livraison ou à emporter."
+>
+  <Header />
+  <main class="carte-main">
+    <CarteComplete />
+  </main>
+  <Footer />
+  <StickyMobileBar />
+</BaseLayout>
+
+<style>
+  .carte-main {
+    background: #141414;
+  }
+</style>

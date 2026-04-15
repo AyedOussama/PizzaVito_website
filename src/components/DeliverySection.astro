@@ -1,0 +1,60 @@
+---
+import site from '../data/site.json';
+---
+
+<section id="livraison" class="bg-primary noise-texture py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Title -->
+    <h2 class="font-playfair text-white text-center font-bold mb-12" style="font-size: var(--text-section);" data-aos="fade-up">
+      Livraison & Horaires
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+      <!-- Left Column — Hours & Info -->
+      <div data-aos="fade-up" data-aos-delay="100">
+        <!-- Hours -->
+        <div class="mb-8">
+          <p class="font-playfair text-white font-bold text-2xl mb-3">⏰ Ouvert 7j/7</p>
+          <p class="font-lato text-white/90 text-lg">Midi : {site.hours.lunch}</p>
+          <p class="font-lato text-white/90 text-lg">Soir : {site.hours.dinner}</p>
+          <span class="inline-block mt-3 bg-primary-deep text-white font-lato text-sm px-4 py-2 rounded-md">
+            ⚠ {site.hours.closed}
+          </span>
+        </div>
+
+        <!-- Delivery Highlight -->
+        <div class="bg-white/10 rounded-xl p-6 mb-6">
+          <p class="font-playfair text-white font-bold text-xl mb-1">🛵 LIVRAISON GRATUITE 7j/7</p>
+          <p class="font-lato text-white/80">à domicile et au bureau</p>
+        </div>
+
+        <p class="font-lato text-white/80 mb-2">Minimum de commande : {site.delivery.minimum}€</p>
+        <p class="font-lato text-white/80 mb-6">Tickets restaurant acceptés</p>
+
+        <!-- Payment Methods -->
+        <div class="flex flex-wrap gap-4">
+          {site.payment.map((method: string) => (
+            <span class="font-lato text-white/90 text-sm bg-white/10 px-3 py-1.5 rounded-full">
+              {method === 'Carte bancaire' ? '💳' : method === 'Espèces' ? '💵' : method === 'Tickets restaurant' ? '🍽️' : '🪙'} {method}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column — Delivery Zones -->
+      <div data-aos="fade-up" data-aos-delay="200">
+        <h3 class="font-playfair text-white font-bold text-xl mb-6">Zones Desservies</h3>
+        <div class="flex flex-wrap gap-2 mb-6">
+          {site.zones.map((zone: string) => (
+            <span class="font-lato text-white text-sm bg-white/15 px-3 py-1.5 rounded-full border border-white/20">
+              {zone}
+            </span>
+          ))}
+        </div>
+        <p class="font-lato text-white/65 text-sm">
+          Au-delà de 5 km : remise 10% à partir de 30€, 7j/7
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

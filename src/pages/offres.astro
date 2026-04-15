@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import PromoBar from '../components/PromoBar.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileBar from '../components/StickyMobileBar.astro';
+---
+
+<BaseLayout
+  title="Nos Offres — Pizza Vito · Promos & Formules · Beynes (78)"
+  description="Découvrez toutes les offres promotionnelles de Pizza Vito : 3ème pizza à 1€, Happy Days, Midi Folie, 2 pizzas Méga à 31€. Livraison gratuite 7j/7 à Beynes."
+>
+  <Header />
+  <main style="background:#2C2724; padding-top: 5rem; min-height: 100vh;">
+    <PromoBar />
+  </main>
+  <Footer />
+  <StickyMobileBar />
+</BaseLayout>
+
+<style>
+  .offres-page-header {
+    text-align: center;
+    padding: 3rem 1.5rem 0;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .offres-page-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+  }
+  .offres-page-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.45);
+  }
+</style>

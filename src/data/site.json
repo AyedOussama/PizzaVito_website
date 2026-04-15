@@ -1,0 +1,32 @@
+{
+  "name": "Pizza Vito",
+  "tagline": "La qualité, le prix et le bon goût sont au RDV",
+  "website": "www.pizzavito78.fr",
+  "phones": ["01 30 43 36 71", "01 30 60 94 24"],
+  "address": {
+    "street": "4 Avenue des Crespières",
+    "complement": "Centre Commercial Val de 4 Pignons",
+    "zip": "78650",
+    "city": "Beynes"
+  },
+  "hours": {
+    "open": "7j/7",
+    "lunch": "11h00 → 14h30",
+    "dinner": "18h00 → 22h30",
+    "closed": "Fermé dimanche et lundi midi"
+  },
+  "delivery": {
+    "minimum": 15,
+    "free": true,
+    "ticketRestaurant": true,
+    "note": "Ticket restaurant accepté en livraison à partir de 15€"
+  },
+  "zones": [
+    "Beynes", "Saulx-Marchais", "Thiverval-Grignon", "Marcq",
+    "Crespières", "St Germain de la Grange", "Montainville",
+    "Chavenay", "Mareil sur Mauldre", "Plaisir",
+    "Neauphle le Vieux", "Neauphle le Château",
+    "Villiers St Frédéric", "Pontchartrain", "Thoiry"
+  ],
+  "payment": ["Carte bancaire", "Espèces", "Tickets restaurant", "Carte restaurant"]
+}

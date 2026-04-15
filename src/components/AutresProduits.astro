@@ -1,0 +1,262 @@
+---
+import produits from '../data/autres-produits.json';
+---
+
+<section id="carte" class="bg-surface-low noise-texture py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Title -->
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="font-dancing text-primary text-xl mb-2 block">Nos Spécialités</span>
+      <h2 class="font-playfair text-charcoal font-bold" style="font-size: var(--text-section);">Et aussi...</h2>
+    </div>
+
+    <!-- Layout Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+      
+      <!-- ═══════ BURGERS ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="100">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/burgers.avif" alt="Burgers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Nos Burgers + Frites</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-5">
+            {produits.burgers.items.map((burger: any) => (
+              <div class="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                <h4 class="font-playfair font-bold text-charcoal text-xl mb-1">{burger.name}</h4>
+                <p class="font-lato text-muted text-sm mb-2 italic">{burger.description}</p>
+                <div class="flex justify-between font-lato text-sm">
+                  <span class="text-muted">Emporter <span class="font-bold text-gold-dark">{burger.priceEmporter.toFixed(2).replace('.', ',')}€</span></span>
+                  <span class="text-muted">Livraison <span class="font-bold text-gold-dark">{burger.priceLivraison.toFixed(2).replace('.', ',')}€</span></span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ TACOS À LA LYONNAISE ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="150">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/tacos.png" alt="Tacos à la Lyonnaise" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Tacos Lyonnais</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-4">
+            {produits.tacos.items.map((taco: any) => (
+              <div class="flex justify-between items-center border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                <div>
+                  <h4 class="font-playfair font-bold text-charcoal text-lg">{taco.name}</h4>
+                  <p class="font-lato text-muted text-sm">{taco.description}</p>
+                </div>
+                <span class="font-bold text-gold-dark shrink-0 ml-4 text-lg">{taco.price.toFixed(2).replace('.', ',')}€</span>
+              </div>
+            ))}
+          </div>
+          <div class="mt-4 pt-4 border-t border-gray-100">
+            <p class="font-lato text-muted text-xs mb-2">
+              <strong class="text-charcoal">Viandes :</strong> {produits.tacos.viandes.join(', ')}
+            </p>
+            <p class="font-lato text-muted text-xs">
+              <strong class="text-charcoal">Fromage :</strong> {produits.tacos.note}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ SANDWICHS ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="200">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/sandwichs.png" alt="Sandwichs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Nos Sandwichs</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-4">
+            {produits.sandwichs.items.map((s: any) => (
+              <div class="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-playfair font-bold text-charcoal text-base">{s.name}</h4>
+                    <p class="font-lato text-muted text-sm">{s.description}</p>
+                  </div>
+                </div>
+                <div class="flex justify-between font-lato text-sm mt-1">
+                  <span class="text-muted">Emporter <span class="font-bold text-gold-dark">{s.priceEmporter.toFixed(2).replace('.', ',')}€</span></span>
+                  <span class="text-muted">Livraison <span class="font-bold text-gold-dark">{s.priceLivraison.toFixed(2).replace('.', ',')}€</span></span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-100">
+            <p class="font-lato text-primary text-xs font-bold">{produits.sandwichs.supplementNote}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ PANINIS ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="250">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/paninis.png" alt="Paninis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-6 flex justify-between items-end">
+            <h3 class="font-playfair font-bold text-white text-3xl">Paninis + Frites</h3>
+          </div>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+            <span class="font-lato text-muted text-sm">À emporter <span class="font-bold text-gold-dark">{produits.paninis.priceEmporter.toFixed(2).replace('.', ',')}€</span></span>
+            <span class="font-lato text-muted text-sm">En livraison <span class="font-bold text-gold-dark">{produits.paninis.priceLivraison.toFixed(2).replace('.', ',')}€</span></span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {produits.paninis.items.map((item: string) => (
+              <span class="font-lato text-xs bg-surface text-charcoal px-3 py-1.5 rounded-full border border-gray-100">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ CROQUE-MONSIEUR ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="300">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/croque-monsieur.png" alt="Croque-Monsieur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-2xl">Croques-Monsieur + Frites</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <p class="font-lato text-muted text-sm mb-3 italic">{produits.croqueMonsieur.description}</p>
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+            <span class="font-lato text-muted text-sm">À emporter <span class="font-bold text-gold-dark">{produits.croqueMonsieur.priceEmporter.toFixed(2).replace('.', ',')}€</span></span>
+            <span class="font-lato text-muted text-sm">En livraison <span class="font-bold text-gold-dark">{produits.croqueMonsieur.priceLivraison.toFixed(2).replace('.', ',')}€</span></span>
+          </div>
+          <p class="font-lato text-charcoal text-xs font-bold mb-2">1 viande au choix :</p>
+          <div class="flex flex-wrap gap-2">
+            {produits.croqueMonsieur.items.map((item: string) => (
+              <span class="font-lato text-xs bg-surface text-charcoal px-3 py-1.5 rounded-full border border-gray-100">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ PANIZZAS ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="350">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/panizzas.png" alt="Panizzas soufflées" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Panizzas (soufflées)</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <p class="font-lato text-muted text-sm mb-3 italic">{produits.panizzas.description}</p>
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+            <span class="font-lato text-muted text-sm">À emporter <span class="font-bold text-gold-dark">{produits.panizzas.priceEmporter.toFixed(2).replace('.', ',')}€</span></span>
+            <span class="font-lato text-muted text-sm">En livraison <span class="font-bold text-gold-dark">{produits.panizzas.priceLivraison.toFixed(2).replace('.', ',')}€</span></span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {produits.panizzas.items.map((item: string) => (
+              <span class="font-lato text-xs bg-surface text-charcoal px-3 py-1.5 rounded-full border border-gray-100">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ SALADES ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="400">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/salades.avif" alt="Salades" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-6 flex justify-between items-end">
+            <h3 class="font-playfair font-bold text-white text-3xl">Salades</h3>
+            <span class="font-lato font-bold text-gold text-lg">{produits.salades.price.toFixed(2).replace('.', ',')}€</span>
+          </div>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-5">
+            {produits.salades.items.map((salade: any) => (
+              <div class="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                <h4 class="font-playfair font-bold text-charcoal text-lg mb-1">{salade.name}</h4>
+                <p class="font-lato text-muted text-sm">{salade.ingredients}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ TEX MEX ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="450">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/texMex.avif" alt="Tex Mex" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Tex Mex</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-4">
+            {produits.texMex.items.map((item: any) => (
+              <div class="flex justify-between items-center border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                <h4 class="font-lato text-charcoal font-medium text-[15px]">{item.name}</h4>
+                <span class="font-bold text-gold-dark shrink-0 ml-4">{item.price.toFixed(2).replace('.', ',')}€</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ DESSERTS & GLACES ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="500">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/desserts.avif" alt="Desserts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Gourmandises</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-6">
+            <div>
+              <h4 class="font-playfair font-bold text-charcoal text-lg mb-3 border-b border-gray-100 pb-2">Desserts</h4>
+              <div class="space-y-3">
+                {produits.desserts.items.map((item: any) => (
+                  <div class="flex justify-between items-center font-lato text-[15px]">
+                    <span class="text-charcoal">{item.name}</span>
+                    <span class="font-bold text-gold-dark">{item.price.toFixed(2).replace('.', ',')}€</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h4 class="font-playfair font-bold text-charcoal text-lg mb-3 border-b border-gray-100 pb-2">Glaces Häagen-Dazs</h4>
+              <div class="space-y-3">
+                {produits.glaces.items.map((item: any) => (
+                  <div class="flex justify-between items-center font-lato text-[15px]">
+                    <span class="text-charcoal">{item.name}</span>
+                    <span class="font-bold text-gold-dark">{item.price.toFixed(2).replace('.', ',')}€</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ BOISSONS ═══════ -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg group flex flex-col" data-aos="fade-up" data-aos-delay="550">
+        <div class="h-56 overflow-hidden relative">
+          <img src="/images/boissons-new.png" alt="Boissons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <h3 class="absolute bottom-5 left-6 font-playfair font-bold text-white text-3xl">Boissons</h3>
+        </div>
+        <div class="p-6 flex-grow">
+          <div class="space-y-4">
+            {produits.boissons.items.map((item: any) => (
+              <div class="flex justify-between items-center border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                <span class="font-lato text-charcoal font-medium text-[15px]">{item.name}</span>
+                <span class="font-bold text-gold-dark shrink-0 ml-4">{item.price.toFixed(2).replace('.', ',')}€</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

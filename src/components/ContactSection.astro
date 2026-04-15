@@ -1,0 +1,67 @@
+---
+import site from '../data/site.json';
+---
+
+<section id="contact" class="bg-cocoa py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Title -->
+    <h2 class="font-dancing text-gold text-center mb-12" style="font-size: var(--text-section);" data-aos="fade-up">
+      Nous Trouver
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+      <!-- Left Column — Contact Info -->
+      <div data-aos="fade-up" data-aos-delay="100">
+        <p class="font-playfair text-white font-bold text-3xl mb-4">Pizza Vito</p>
+        <p class="font-lato text-muted text-base mb-1">📍 {site.address.street}</p>
+        <p class="font-lato text-muted text-base mb-1">{site.address.complement}</p>
+        <p class="font-lato text-muted text-base mb-8">{site.address.zip} {site.address.city}</p>
+
+        <!-- Call Buttons -->
+        <div class="space-y-3 mb-8">
+          <a
+            href="tel:0130433671"
+            class="flex items-center justify-center w-full salsa-gradient text-white font-lato font-bold text-lg h-14 rounded-md hover:shadow-lg hover:scale-[1.02] transition-all duration-200"
+            aria-label="Appeler le 01 30 43 36 71"
+          >
+            📞 01 30 43 36 71
+          </a>
+          <a
+            href="tel:0130609424"
+            class="flex items-center justify-center w-full salsa-gradient text-white font-lato font-bold text-lg h-14 rounded-md hover:shadow-lg hover:scale-[1.02] transition-all duration-200"
+            aria-label="Appeler le 01 30 60 94 24"
+          >
+            📞 01 30 60 94 24
+          </a>
+        </div>
+
+        <!-- Info Lines -->
+        <div class="space-y-2 text-white/65 font-lato text-sm">
+          <p>🎫 Carte bancaire · Espèces · Tickets restaurant</p>
+          <p>📦 Livraison min. 15€ · À signaler à la commande</p>
+        </div>
+
+        <!-- Hours Compact -->
+        <div class="mt-6">
+          <p class="font-lato text-white/80 text-sm">11h-14h30 · 18h-22h30 — Ouvert 7j/7</p>
+          <span class="inline-block mt-2 bg-primary-deep text-white font-lato text-xs px-3 py-1 rounded-md">
+            Fermé dim et lun midi
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Column — Map -->
+      <div class="rounded-xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.1159400493834!2d1.9031179767558988!3d48.85599950087441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e69aa4e1fa8e77%3A0x8baa76c9cfd255e1!2sPizza%20Vito!5e0!3m2!1sfr!2stn!4v1774436340312!5m2!1sfr!2stn"
+          width="100%"
+          class="h-[250px] md:h-[400px]"
+          style="border:0;"
+          allowfullscreen=""
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation de Pizza Vito à Beynes"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

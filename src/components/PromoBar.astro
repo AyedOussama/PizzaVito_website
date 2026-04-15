@@ -1,0 +1,309 @@
+---
+import menus from '../data/menus.json';
+---
+
+<section id="offres" class="promo-section noise-texture py-20 md:py-28 relative overflow-hidden">
+  <!-- Radial glows d'ambiance -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/2 left-1/5 -translate-y-1/2 w-96 h-96 rounded-full"
+         style="background: radial-gradient(circle, rgba(192,57,43,0.08) 0%, transparent 70%);"></div>
+    <div class="absolute top-1/2 right-1/5 -translate-y-1/2 w-96 h-96 rounded-full"
+         style="background: radial-gradient(circle, rgba(212,160,23,0.05) 0%, transparent 70%);"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- En-tête -->
+    <div class="text-center mb-14" data-aos="fade-up">
+      <h2 class="font-dancing text-gold" style="font-size: var(--text-section); line-height: 1.1;">
+        Nos Offres Promotionnelles
+      </h2>
+    </div>
+
+    <!-- Grille des 3 cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr_1fr] gap-6 items-stretch">
+
+      <!-- Card 1 — À Emporter 7j/7 -->
+      <div class="promo-card" data-aos="fade-up" data-aos-delay="100">
+        <span class="promo-deco" aria-hidden="true">30</span>
+        <span class="promo-pill">À emporter 7j/7</span>
+        <div class="promo-accent-line"></div>
+
+        <div class="space-y-4 text-center">
+          <div>
+            <p class="promo-label">2 Pizzas Méga</p>
+            <p class="font-playfair font-bold text-gold" style="font-size: 2.5rem; line-height: 1;">31 €</p>
+          </div>
+          <div class="w-12 h-px bg-gold/20 mx-auto"></div>
+          <div>
+            <p class="promo-label">2 Pizzas Sénior</p>
+            <p class="font-playfair font-bold text-gold" style="font-size: 2rem; line-height: 1;">23 €</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Featured: 3ème à 1€ -->
+      <div class="promo-card promo-card--featured" data-aos="fade-up" data-aos-delay="200">
+        <span class="promo-deco" aria-hidden="true">1</span>
+        <span class="promo-pill">À emporter 7j/7 · Livraison dim → jeu</span>
+        <div class="promo-accent-line" style="background: linear-gradient(90deg, #D4A017, transparent);"></div>
+
+        <p class="font-playfair italic text-white/75 mb-1 text-center" style="font-size: 1.3rem;">
+          2 pizzas achetées =
+        </p>
+        <p class="font-playfair font-bold text-gold text-center" style="font-size: 3.5rem; line-height: 1; margin-bottom: 0.5rem;">
+          3<sup class="font-playfair font-bold" style="font-size: 1.5rem; vertical-align: super;">ème</sup> à 1€
+        </p>
+        <p class="font-lato font-bold uppercase tracking-widest text-white/65 text-base mb-5 text-center">
+          La moins chère offerte
+        </p>
+        <span class="promo-pill promo-pill--gold mt-auto mx-auto">En livraison dim → jeu</span>
+      </div>
+
+      <!-- Card 3 — 3ème à -50% en livraison -->
+      <div class="promo-card" data-aos="fade-up" data-aos-delay="300">
+        <span class="promo-deco" aria-hidden="true">50</span>
+        <span class="promo-pill">En livraison 7j/7</span>
+        <div class="promo-accent-line"></div>
+
+        <p class="font-playfair italic text-white/75 mb-1 text-center" style="font-size: 1.3rem;">
+          2 pizzas achetées =
+        </p>
+        <p class="font-playfair font-bold text-gold text-center" style="font-size: 3rem; line-height: 1; margin-bottom: 1rem;">
+          3<sup class="font-playfair font-bold" style="font-size: 1.3rem; vertical-align: super;">ème</sup> à −50%
+        </p>
+        <p class="font-lato text-white/70 text-lg leading-relaxed flex-1 text-center">
+          La moins chère à moitié prix, tous les jours en livraison.
+        </p>
+        <span class="promo-pill promo-pill--gold mt-5 mx-auto">En livraison 7j/7</span>
+      </div>
+
+    </div>
+
+    <!-- Mention légale -->
+    <p class="font-lato italic text-center mt-10 max-w-2xl mx-auto leading-relaxed"
+       style="font-size: 0.9rem; color: rgba(255,255,255,0.38);"
+       data-aos="fade-up" data-aos-delay="400">
+      *Offres valables sur pizzas séniors et mégas sauf margherita. Non cumulables.
+      La moins chère sera offerte. À signaler à la commande.
+    </p>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HAPPY DAYS                                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="mt-20" data-aos="fade-up" data-aos-delay="100">
+      <div class="happy-days-card relative overflow-hidden rounded-2xl">
+        <!-- Background image -->
+        <div class="absolute inset-0">
+          <img src="/images/happy-days.png" alt="Happy Days" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#1a0a05]/95 via-[#1a0a05]/80 to-[#1a0a05]/50"></div>
+        </div>
+        
+        <div class="relative z-10 p-8 md:p-12 lg:p-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 bg-[#FFD700]/15 border border-[#FFD700]/30 text-[#FFD700] font-lato font-bold text-sm px-4 py-2 rounded-full mb-4">
+              <span>🎉</span>
+              <span>OFFRE SPÉCIALE</span>
+            </div>
+            <h3 class="font-playfair text-white font-bold text-4xl md:text-5xl mb-4">
+              Happy <span class="text-[#FFD700]">Days</span>
+            </h3>
+            <p class="font-lato text-white/80 text-lg mb-3">
+              Toutes les pizzas Sénior à <strong class="text-[#FFD700]">12,90€</strong> au lieu de <span class="line-through text-white/50">16,00€</span>
+            </p>
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-lato font-bold text-base px-5 py-3 rounded-full">
+              <span>📅</span>
+              <span>LE LUNDI ET MARDI · À EMPORTER & LIVRAISON</span>
+            </div>
+          </div>
+          
+          <div class="shrink-0 text-center">
+            <div class="happy-days-price-badge">
+              <p class="font-lato text-[#FFD700]/70 text-xs font-bold uppercase tracking-widest mb-1">Sénior</p>
+              <p class="font-playfair text-white/40 text-2xl line-through mb-1">16,00€</p>
+              <p class="font-playfair font-bold text-[#FFD700] text-5xl leading-none">12<sup class="text-2xl">,90€</sup></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MIDI C'EST LA FOLIE                         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="mt-20" data-aos="fade-up" data-aos-delay="100">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <!-- Left: Text -->
+        <div>
+          <p class="font-dancing text-gold text-2xl mb-2">L'exclusivité du jour</p>
+          <h3 class="font-playfair text-white font-bold text-5xl md:text-6xl leading-tight mb-6">
+            Tous les midis<br>c'est la <span class="midi-folie-text">folie</span> !
+          </h3>
+          <p class="font-lato text-white/60 text-lg leading-relaxed mb-6 max-w-lg">
+            Profitez de nos offres exceptionnelles tous les midis. Des saveurs authentiques, préparées avec passion pour votre pause déjeuner.
+          </p>
+          <div class="inline-flex items-center gap-2 bg-primary/90 text-white font-lato font-bold text-base px-6 py-3 rounded-full">
+            <span>🕐</span>
+            <span>DU LUNDI AU VENDREDI • 11H30 - 14H30</span>
+          </div>
+        </div>
+        <!-- Right: Image + Price Badge -->
+        <div class="relative flex justify-center mt-8 lg:mt-0">
+          <div class="w-full max-w-md aspect-[4/3] md:aspect-square rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 group">
+            <img src="/images/midi-folie-fr.png" alt="Offre Spéciale Midi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="absolute -top-6 -right-2 md:-right-4 bg-gradient-to-br from-[#f5ecdd] to-[#e6d5b8] text-center px-6 py-4 rounded-2xl shadow-2xl transform rotate-6 border border-white/50 z-10">
+            <p class="font-lato text-[#8b7324] text-xs font-bold uppercase tracking-wider mb-1">À partir de</p>
+            <p class="font-playfair text-[#c0392b] font-bold text-5xl leading-none drop-shadow-sm">9€</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Midi Menu Cards — 8 offres avec design unifié et élégant -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-16">
+        {menus.menuMidi.items.map((item: any) => (
+          <div class="group bg-[#1e1a18] rounded-2xl overflow-hidden border border-white/5 hover:border-[#D4A017]/40 transition-all duration-300 shadow-xl flex flex-col h-full hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#D4A017]/10">
+            <div class="h-36 md:h-44 overflow-hidden relative">
+              <img src={item.image} alt={item.description} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e1a18] via-[#1e1a18]/40 to-transparent opacity-90"></div>
+            </div>
+            <div class="p-4 md:p-6 flex flex-col flex-grow items-center text-center -mt-10 relative z-10">
+              <div class="inline-flex items-center justify-center bg-gradient-to-b from-[#2a2420] to-[#1e1a18] rounded-full px-5 py-2 border border-[#D4A017]/30 mb-4 shadow-lg group-hover:border-[#D4A017]/60 transition-colors">
+                <span class="font-playfair font-bold text-2xl md:text-3xl text-transparent bg-clip-text" style="background-image: linear-gradient(135deg, #FFD700, #D4A017); -webkit-background-clip: text;">
+                  {item.price.toFixed(2).replace('.', ',')}€
+                </span>
+              </div>
+              <h4 class="font-lato text-white/90 text-sm md:text-base font-bold leading-snug group-hover:text-white transition-colors">
+                {item.description}
+              </h4>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .promo-section {
+    background-color: transparent;
+  }
+
+  /* Card de base */
+  .promo-card {
+    background: #212121;
+    border-radius: 1rem;
+    padding: 2rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .promo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #C0392B, #9e2016);
+  }
+  .promo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Card featured (centrale) */
+  .promo-card--featured {
+    background: linear-gradient(160deg, #1e1410 0%, #212121 100%);
+    border: 1px solid rgba(212, 160, 23, 0.15);
+  }
+  .promo-card--featured::before {
+    background: linear-gradient(90deg, #D4A017, #795900, #D4A017);
+  }
+
+  /* Grand chiffre décoratif en filigrane */
+  .promo-deco {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -0.75rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Pills de badge */
+  .promo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: linear-gradient(135deg, #C0392B, #9e2016);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.95rem;
+    border-radius: 2rem;
+    margin-bottom: 1.25rem;
+    width: fit-content;
+  }
+  .promo-pill--gold {
+    background: rgba(212, 160, 23, 0.12);
+    color: #D4A017;
+    margin-bottom: 0;
+  }
+
+  /* Ligne accent sous le pill */
+  .promo-accent-line {
+    width: 2.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, #C0392B, transparent);
+    margin-bottom: 1.25rem;
+  }
+
+  /* Label de sous-catégorie */
+  .promo-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: 0.2rem;
+  }
+
+  /* ═══════════ HAPPY DAYS ═══════════ */
+  .happy-days-card {
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.08);
+  }
+  
+  .happy-days-price-badge {
+    background: linear-gradient(145deg, rgba(255,215,0,0.12) 0%, rgba(255,215,0,0.04) 100%);
+    border: 2px solid rgba(255, 215, 0, 0.25);
+    border-radius: 1rem;
+    padding: 1.5rem 2.5rem;
+    backdrop-filter: blur(10px);
+  }
+
+  /* ═══════════ MIDI FOLIE — CARTES FLASHY ═══════════ */
+  .midi-folie-text {
+    background: linear-gradient(135deg, #FF6B35, #FFD700, #FF4757);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Les cartes sont désormais stylisées via TailwindCSS en inline */
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import PizzaFilterTabs from './PizzaFilterTabs.tsx';
+import pizzas from '../data/pizzas.json';
+---
+
+<section id="menu" class="menu-section bg-surface noise-texture py-16 md:py-24 relative overflow-hidden">
+  <div class="menu-section__background" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- Section Header -->
+    <div class="text-center mb-10 relative" data-aos="fade-up">
+      <!-- Polaroid Sticker -->
+      <div 
+        class="hidden md:block absolute left-0 lg:-left-4 xl:-left-8 top-0 xl:-top-6 w-56 lg:w-64 bg-[#fdfaf5] p-2 lg:p-3 pb-3 lg:pb-4 shadow-xl select-none z-20"
+        style="transform: rotate(-4deg); border: 1px solid rgba(200, 50, 44, 0.1); border-radius: 2px;"
+        data-aos="fade-right" 
+        data-aos-delay="200"
+      >
+        <div class="w-full aspect-[4/3] mb-2 lg:mb-3 overflow-hidden rounded-[1px]">
+          <img 
+            src="/images/pizza-sticker.png" 
+            alt="Pizza artisanale" 
+            class="w-full h-full object-cover pointer-events-none"
+          />
+        </div>
+        <p class="font-dancing text-primary text-xl lg:text-2xl leading-tight">L'ingrédient secret...<br>c'est la passion</p>
+      </div>
+
+      <span class="font-dancing text-primary text-lg relative z-10">Notre Carte</span>
+      <h2 class="font-dancing text-primary relative z-10" style="font-size: var(--text-section);">Nos Pizzas</h2>
+      <p class="font-lato text-muted text-lg mt-2 relative z-10">39 recettes artisanales · 100% Mozzarella Fraîche</p>
+    </div>
+
+    <!-- Price Legend (sticky) -->
+    <div class="sticky top-16 z-30 flex justify-center mb-8" data-aos="fade-up" data-aos-delay="100">
+      <div class="inline-flex items-center gap-4 sm:gap-6 bg-charcoal/95 backdrop-blur-sm text-white font-lato font-bold text-sm px-6 py-3 rounded-full shadow-lg">
+        <span>Junior <span class="text-gold"> A partir de 9,50€</span></span>
+        <span class="text-white/30">|</span>
+        <span>Sénior <span class="text-gold"> A partir de 11,50€</span></span>
+        <span class="text-white/30">|</span>
+        <span>Méga <span class="text-gold"> A partir de 17,50€</span></span>
+      </div>
+    </div>
+
+    <!-- Pizza Filter Tabs (React Island) -->
+    <PizzaFilterTabs client:load pizzas={pizzas} />
+  </div>
+  <style>
+    .menu-section__background {
+      position: absolute;
+      top: 4.5rem;
+      right: -2.5rem;
+      width: min(34vw, 430px);
+      height: min(52vw, 620px);
+      background-image:
+        linear-gradient(270deg, rgba(248, 243, 233, 0.02) 0%, rgba(248, 243, 233, 0.12) 35%, rgba(248, 243, 233, 0.92) 100%),
+        url('/images/pizza-side-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 2rem 0 0 2rem;
+      opacity: 0.98;
+      box-shadow: 0 20px 60px rgba(31, 27, 15, 0.12);
+      pointer-events: none;
+    }
+
+    @media (max-width: 1279px) {
+      .menu-section__background {
+        width: min(30vw, 320px);
+        height: 26rem;
+        right: -4rem;
+        opacity: 0.32;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .menu-section__background {
+        width: 15rem;
+        height: 18rem;
+        top: 2rem;
+        right: -5rem;
+        opacity: 0.16;
+        border-radius: 1.5rem 0 0 1.5rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .menu-section__background {
+        display: none;
+      }
+    }
+  </style>
+</section>

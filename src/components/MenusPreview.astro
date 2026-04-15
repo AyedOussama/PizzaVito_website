@@ -1,0 +1,320 @@
+---
+import menus from '../data/menus.json';
+
+const formules = menus.formules as any[];
+---
+
+<section class="mp-section" id="menus-preview">
+  <div class="mp-inner">
+
+    <!-- ── En-tête ── -->
+    <div class="mp-header">
+      <span class="mp-eyebrow">Formules & Deals</span>
+      <h2 class="mp-title">Nos Menus</h2>
+    </div>
+
+    <!-- ── Layout : image grande à gauche + liste à droite ── -->
+    <div class="mp-layout">
+
+      <!-- Photo visuelle à gauche -->
+      <div class="mp-visual">
+        <img
+          src="/images/menu-formule.png"
+          alt="Menu Pizza Vito — Formules à emporter"
+          class="mp-visual-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="mp-visual-badge">
+          <span class="mp-vbadge-icon">🍕</span>
+          <div>
+            <span class="mp-vbadge-num">7j/7</span>
+            <span class="mp-vbadge-label">À emporter &amp; Livraison</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste des formules à droite -->
+      <div class="mp-list">
+        {formules.map((f: any, i: number) => (
+          <div class={`mp-item ${i === 0 ? 'mp-item--featured' : ''}`} id={`mp-item-${i}`}>
+            <div class="mp-item-left">
+              <span class="mp-item-num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="mp-item-info">
+                <span class="mp-item-name">{f.name}</span>
+                <span class="mp-item-desc">{f.description}</span>
+                {f.note && <span class="mp-item-note">{f.note}</span>}
+              </div>
+            </div>
+            <div class="mp-item-price">
+              {f.price ? (
+                <span class="mp-price-val">{f.price.toFixed(2).replace('.', ',')}€</span>
+              ) : (
+                <span class="mp-price-promo">À 1€</span>
+              )}
+            </div>
+          </div>
+        ))}
+
+        <!-- CTA -->
+        <div class="mp-list-cta">
+          <a href="/offres" class="mp-cta-btn" id="mp-cta-offres">
+            <span>Toutes nos offres</span>
+            <span class="mp-cta-arrow">→</span>
+          </a>
+          <a href="/carte" class="mp-cta-btn mp-cta-btn--outline" id="mp-cta-carte">
+            <span>Voir la carte</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .mp-section {
+    padding: 5.5rem 1.5rem 6rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    /* Texture unifiée : Grain SVG feTurbulence + halo brun chaud (four à bois) */
+    background-color: #111010;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend mode='multiply'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.18'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(80,40,15,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 100% 100%, rgba(60,25,10,0.12) 0%, transparent 55%),
+      linear-gradient(160deg, #161210 0%, #0e0c0b 50%, #131110 100%);
+    background-size: 300px 300px, 100% 100%, 100% 100%, 100% 100%;
+  }
+
+  /* Glow subtil */
+  .mp-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(230,57,70,0.35), transparent);
+  }
+
+  .mp-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .mp-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .mp-eyebrow {
+    display: block;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.22em;
+    color: #E63946;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .mp-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: #fff;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  /* ── Layout big picture + list ── */
+  .mp-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 860px) {
+    .mp-layout {
+      grid-template-columns: 440px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+  }
+
+  /* Visual */
+  .mp-visual {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    border: 1px solid rgba(255,255,255,0.07);
+    flex-shrink: 0;
+  }
+  .mp-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .mp-visual:hover .mp-visual-img { transform: scale(1.04); }
+
+  /* Badge on image */
+  .mp-visual-badge {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: rgba(20,20,20,0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 0.7rem 1rem;
+  }
+  .mp-vbadge-icon { font-size: 1.5rem; line-height: 1; }
+  .mp-visual-badge > div { display: flex; flex-direction: column; line-height: 1.2; }
+  .mp-vbadge-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: #f4c84d;
+  }
+  .mp-vbadge-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── List ── */
+  .mp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Item */
+  .mp-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+    border-radius: 0;
+  }
+  .mp-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+
+  .mp-item--featured {
+    position: relative;
+    padding: 1.4rem 1.2rem;
+    background: rgba(230,57,70,0.06);
+    border-radius: 14px;
+    border: 1px solid rgba(230,57,70,0.2) !important;
+    margin-bottom: 0.5rem;
+  }
+  .mp-item--featured:first-child { border-top: 1px solid rgba(230,57,70,0.2) !important; }
+
+  /* Item left */
+  .mp-item-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .mp-item-num {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.4rem;
+    color: rgba(230,57,70,0.4);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 0.15rem;
+  }
+  .mp-item--featured .mp-item-num { color: rgba(230,57,70,0.7); }
+
+  .mp-item-info { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+  .mp-item-name {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mp-item-desc {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+  }
+  .mp-item-note {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(244,200,77,0.55);
+    font-style: italic;
+  }
+
+  /* Price */
+  .mp-item-price { flex-shrink: 0; }
+  .mp-price-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: #f4c84d;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .mp-price-promo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: #E63946;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .mp-item--featured .mp-price-val { font-size: 2rem; }
+
+  /* CTA block */
+  .mp-list-cta {
+    display: flex;
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+    flex-wrap: wrap;
+  }
+  .mp-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+  .mp-cta-btn:not(.mp-cta-btn--outline) {
+    background: #E63946;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(230,57,70,0.3);
+  }
+  .mp-cta-btn:not(.mp-cta-btn--outline):hover { background: #c0392b; transform: scale(1.03); }
+
+  .mp-cta-btn--outline {
+    background: transparent;
+    color: rgba(255,255,255,0.65);
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .mp-cta-btn--outline:hover {
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+    background: rgba(255,255,255,0.05);
+  }
+  .mp-cta-arrow { font-size: 1rem; }
+</style>

@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Mentions Légales — Pizza Vito" description="Mentions légales du site Pizza Vito à Beynes (78).">
+  <Header />
+  <main class="bg-surface noise-texture min-h-screen pt-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <h1 class="font-playfair text-charcoal font-bold text-3xl mb-10">Mentions Légales</h1>
+
+      <div class="space-y-8 font-lato text-on-surface" style="font-size: var(--text-body);">
+        <!-- 1. Éditeur -->
+        <section>
+          <h2 class="font-playfair font-bold text-charcoal text-xl mb-3">1. Éditeur du site</h2>
+          <p>Pizza Vito — SIRET : [à compléter]</p>
+          <p>4 Avenue des Crespières, Centre Commercial Val de 4 Pignons</p>
+          <p>78650 Beynes</p>
+          <p>Téléphone : <a href="tel:0130433671" class="text-primary hover:underline" aria-label="Appeler le 01 30 43 36 71">01 30 43 36 71</a></p>
+        </section>
+
+        <!-- 2. Hébergement -->
+        <section>
+          <h2 class="font-playfair font-bold text-charcoal text-xl mb-3">2. Hébergement</h2>
+          <p>Netlify, Inc.</p>
+          <p>44 Montgomery Street, Suite 300</p>
+          <p>San Francisco, CA 94104, États-Unis</p>
+        </section>
+
+        <!-- 3. Propriété intellectuelle -->
+        <section>
+          <h2 class="font-playfair font-bold text-charcoal text-xl mb-3">3. Propriété intellectuelle</h2>
+          <p>L'ensemble du contenu de ce site (textes, images, logos, mise en page) est la propriété exclusive de Pizza Vito ou de ses partenaires. Toute reproduction, représentation, modification, publication, transmission ou dénaturation, totale ou partielle, du site ou de son contenu, par quelque procédé que ce soit, et sur quelque support que ce soit, est interdite sans autorisation préalable écrite de Pizza Vito.</p>
+        </section>
+
+        <!-- 4. Données personnelles -->
+        <section>
+          <h2 class="font-playfair font-bold text-charcoal text-xl mb-3">4. Données personnelles (RGPD)</h2>
+          <p>Ce site est un site vitrine qui ne collecte aucune donnée personnelle. Aucun formulaire de contact, aucun cookie de suivi ou publicitaire n'est utilisé.</p>
+          <p class="mt-2">Seul l'embed Google Maps intégré dans la page peut déposer des cookies tiers soumis à la politique de confidentialité de Google.</p>
+        </section>
+
+        <!-- 5. Cookies -->
+        <section>
+          <h2 class="font-playfair font-bold text-charcoal text-xl mb-3">5. Cookies</h2>
+          <p>Ce site n'utilise pas de cookies de suivi ou publicitaires. Aucun outil d'analyse n'est intégré.</p>
+        </section>
+      </div>
+
+      <!-- Back Link -->
+      <div class="mt-12">
+        <a href="/" class="font-lato text-primary hover:underline hover:opacity-80 transition-all duration-200">
+          ← Retour à l'accueil
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

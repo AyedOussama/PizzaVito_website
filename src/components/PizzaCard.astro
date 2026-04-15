@@ -1,0 +1,58 @@
+---
+import VitoBadge from './VitoBadge.astro';
+
+interface Props {
+  id: number;
+  name: string;
+  sauce: string;
+  ingredients: string;
+  prices: { junior: number; senior: number; mega: number };
+  isNew: boolean;
+  isChefSpecial: boolean;
+  delay?: number;
+}
+
+const { id, name, ingredients, prices, isNew, isChefSpecial, delay = 0 } = Astro.props;
+
+const formatPrice = (price: number) => price.toFixed(2).replace('.', ',') + '€';
+---
+
+<div
+  class="pizza-card relative bg-surface-card rounded-xl p-6 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-250"
+  data-aos="fade-up"
+  data-aos-delay={String(delay)}
+>
+  {isNew && <VitoBadge type="new" />}
+  {isChefSpecial && !isNew && <VitoBadge type="chef" />}
+
+  <!-- Header Row -->
+  <div class="flex items-center gap-3 mb-2">
+    <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary text-white font-lato font-bold text-xs shrink-0">
+      {id}
+    </span>
+    <h3 class="font-playfair font-bold text-charcoal" style="font-size: var(--text-card-title);">
+      {name}
+    </h3>
+  </div>
+
+  <!-- Ingredients -->
+  <p class="font-lato text-muted text-[0.85rem] mt-2 line-clamp-2">
+    {ingredients}
+  </p>
+
+  <!-- Price Row -->
+  <div class="flex items-center gap-2 mt-4 pt-3 font-lato font-bold text-gold-dark text-[0.85rem]" style="outline: 1px solid rgba(31, 27, 15, 0.08); outline-offset: -1px; border-radius: 0;">
+    <span>J: {formatPrice(prices.junior)}</span>
+    <span class="text-muted/40">·</span>
+    <span>S: {formatPrice(prices.senior)}</span>
+    <span class="text-muted/40">·</span>
+    <span>M: {formatPrice(prices.mega)}</span>
+  </div>
+</div>
+
+<style>
+  .pizza-card > div:last-child {
+    outline: none;
+    border-top: 1px solid rgba(31, 27, 15, 0.08);
+  }
+</style>

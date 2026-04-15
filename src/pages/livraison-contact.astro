@@ -1,0 +1,1128 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileBar from '../components/StickyMobileBar.astro';
+import site from '../data/site.json';
+
+const zones = site.zones;
+---
+
+<BaseLayout
+  title="Livraison & Contact — Pizza Vito · Beynes (78)"
+  description="Commandez chez Pizza Vito à Beynes. Livraison gratuite 7j/7. Appelez le 01 30 43 36 71. Zones livrées : Beynes, Plaisir, Thoiry, Pontchartrain et bien plus."
+>
+  <Header />
+
+  <main class="lc-main">
+
+    <!-- ══════════════════════════════════════════
+         HERO PAGE — fond sombre immersif
+    ══════════════════════════════════════════ -->
+    <section class="lc-hero">
+      <div class="lc-hero-bg"></div>
+      <div class="lc-hero-content animate-fadeInUp">
+        <span class="lc-hero-eyebrow">Pizza Vito · Beynes (78)</span>
+        <h1 class="lc-hero-title">Livraison &amp; Contact</h1>
+        <p class="lc-hero-sub">Livraison gratuite · Paiement CB, espèces &amp; tickets resto</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         BLOCK 1 — PASSEZ COMMANDE
+    ══════════════════════════════════════════ -->
+    <section class="lc-block lc-commander" id="commander">
+      <div class="lc-container">
+
+        <div class="lc-section-top" data-aos="fade-up">
+          <span class="lc-eyebrow">📞 Commandez maintenant</span>
+          <h2 class="lc-title">Passez Commande</h2>
+          <p class="lc-desc">Appelez-nous pour commander, nous livrons gratuitement !</p>
+        </div>
+
+        <div class="cmdr-phones" data-aos="fade-up" data-aos-delay="100">
+          <a href="tel:0130433671" class="cmdr-phone-btn" id="lc-phone-1" aria-label="Appeler le 01 30 43 36 71">
+            <span class="cmdr-phone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.12 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <div class="cmdr-phone-details">
+              <span class="cmdr-phone-label">Ligne principale</span>
+              <span class="cmdr-phone-number">01 30 43 36 71</span>
+            </div>
+            <span class="cmdr-phone-arrow">→</span>
+          </a>
+
+          <a href="tel:0130609424" class="cmdr-phone-btn cmdr-phone-btn--alt" id="lc-phone-2" aria-label="Appeler le 01 30 60 94 24">
+            <span class="cmdr-phone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.12 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <div class="cmdr-phone-details">
+              <span class="cmdr-phone-label">Ligne secondaire</span>
+              <span class="cmdr-phone-number">01 30 60 94 24</span>
+            </div>
+            <span class="cmdr-phone-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Live status bar -->
+        <div class="cmdr-status-bar" data-aos="fade-up" data-aos-delay="200">
+          <div class="cmdr-status-indicator">
+            <span class="cmdr-status-dot" id="lc-status-dot"></span>
+            <span class="cmdr-status-text" id="lc-status-text">Vérification...</span>
+          </div>
+          <span class="cmdr-status-sep">·</span>
+          <span class="cmdr-hours-inline">Midi : 11h–14h30 &nbsp;|&nbsp; Soir : 18h–22h30</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="lc-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         BLOCK 2 — ZONES DE LIVRAISON
+    ══════════════════════════════════════════ -->
+    <section class="lc-block lc-zones-section" id="zones">
+      <div class="lc-container">
+
+        <div class="lc-block-header" data-aos="fade-up">
+          <span class="lc-eyebrow">🛵 Livraison Gratuite 7j/7</span>
+          <h2 class="lc-title">Nos Zones de Livraison</h2>
+        </div>
+
+        <div class="zones-chips" data-aos="fade-up" data-aos-delay="80">
+          {zones.map((zone: string) => (
+            <span class="zone-chip">{zone}</span>
+          ))}
+        </div>
+
+        <div class="zones-extra-box" data-aos="fade-up" data-aos-delay="160">
+          <div class="zones-extra-icon">⭐</div>
+          <div class="zones-extra-text">
+            <strong>Au-delà de 5 km</strong>
+            <span>Remise de 10% à partir de 30€ · 7j/7</span>
+          </div>
+        </div>
+
+        <div class="zones-min-info" data-aos="fade-up" data-aos-delay="200">
+          <div class="zones-info-tag">
+            <span class="zones-info-icon">📦</span>
+            <span>Minimum de commande : <strong>15€</strong></span>
+          </div>
+          <div class="zones-info-tag">
+            <span class="zones-info-icon">⏱️</span>
+            <span>Délai moyen : <strong>30–45 min</strong></span>
+          </div>
+          <div class="zones-info-tag">
+            <span class="zones-info-icon">💶</span>
+            <span>Nos livreurs portent max. <strong>15€</strong> sur eux</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="lc-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         BLOCK 3 — HORAIRES
+    ══════════════════════════════════════════ -->
+    <section class="lc-block lc-horaires-section" id="horaires">
+      <div class="lc-container">
+
+        <div class="lc-block-header" data-aos="fade-up">
+          <span class="lc-eyebrow">🕐 Nos heures d'ouverture</span>
+          <h2 class="lc-title">Nos Horaires</h2>
+        </div>
+
+        <!-- Live status large -->
+        <div class="horaires-live-status" data-aos="fade-up" data-aos-delay="60" id="horaires-live">
+          <span class="horaires-live-dot" id="horaires-dot"></span>
+          <span class="horaires-live-text" id="horaires-text">Vérification...</span>
+        </div>
+
+        <!-- Schedule table -->
+        <div class="horaires-table" data-aos="fade-up" data-aos-delay="120">
+
+          <div class="horaires-row horaires-row--closed-midi" id="hr-lundi">
+            <div class="horaires-day">
+              <span class="horaires-day-name">Lundi</span>
+              <span class="horaires-day-badge horaires-day-badge--partial">Fermé midi</span>
+            </div>
+            <div class="horaires-times">
+              <span class="horaires-time horaires-time--closed">Fermé</span>
+              <span class="horaires-sep">·</span>
+              <span class="horaires-time">18h00 – 22h30</span>
+            </div>
+          </div>
+
+          <div class="horaires-row" id="hr-mardi-sam">
+            <div class="horaires-day">
+              <span class="horaires-day-name">Mardi – Samedi</span>
+              <span class="horaires-day-badge horaires-day-badge--open">Ouvert</span>
+            </div>
+            <div class="horaires-times">
+              <span class="horaires-time">11h00 – 14h30</span>
+              <span class="horaires-sep">·</span>
+              <span class="horaires-time">18h00 – 22h30</span>
+            </div>
+          </div>
+
+          <div class="horaires-row horaires-row--closed-midi" id="hr-dim">
+            <div class="horaires-day">
+              <span class="horaires-day-name">Dimanche</span>
+              <span class="horaires-day-badge horaires-day-badge--partial">Fermé midi</span>
+            </div>
+            <div class="horaires-times">
+              <span class="horaires-time horaires-time--closed">Fermé</span>
+              <span class="horaires-sep">·</span>
+              <span class="horaires-time">18h00 – 22h30</span>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="horaires-note" data-aos="fade-up" data-aos-delay="180">
+          ⚠️ Fermé dimanche et lundi midi · Ces horaires peuvent varier les jours fériés.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="lc-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         BLOCK 4 — NOUS TROUVER
+    ══════════════════════════════════════════ -->
+    <section class="lc-block lc-trouver-section" id="trouver">
+      <div class="lc-container">
+
+        <div class="lc-block-header" data-aos="fade-up">
+          <span class="lc-eyebrow">📍 Adresse & Itinéraire</span>
+          <h2 class="lc-title">Nous Trouver</h2>
+        </div>
+
+        <div class="trouver-grid">
+          <!-- Left: Address -->
+          <div class="trouver-address-card" data-aos="fade-right">
+            <div class="trouver-address-icon">🏪</div>
+            <div class="trouver-address-content">
+              <p class="trouver-address-name">Pizza Vito</p>
+              <p class="trouver-address-line">4 Avenue des Crespières</p>
+              <p class="trouver-address-line trouver-address-sub">Centre Commercial Val de 4 Pignons</p>
+              <p class="trouver-address-line">78650 Beynes</p>
+            </div>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Pizza+Vito+4+Avenue+des+Crespières+78650+Beynes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="trouver-directions-btn"
+              id="lc-directions-btn"
+              aria-label="Obtenir un itinéraire vers Pizza Vito"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              Obtenir un itinéraire
+            </a>
+          </div>
+
+          <!-- Right: Map -->
+          <div class="trouver-map-wrapper" data-aos="fade-left">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Pizza+Vito+4+Avenue+des+Crespières+78650+Beynes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="trouver-map-link"
+              id="lc-map-link"
+              aria-label="Voir Pizza Vito sur Google Maps"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.1159400493834!2d1.9031179767558988!3d48.85599950087441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e69aa4e1fa8e77%3A0x8baa76c9cfd255e1!2sPizza%20Vito!5e0!3m2!1sfr!2sfr!4v1774436340312!5m2!1sfr!2sfr"
+                width="100%"
+                height="100%"
+                style="border:0; filter: invert(0.9) hue-rotate(185deg) saturate(0.5) brightness(0.85);"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Localisation Pizza Vito à Beynes"
+                class="trouver-iframe"
+              ></iframe>
+              <div class="trouver-map-overlay">
+                <span class="trouver-map-cta">Ouvrir Google Maps →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="lc-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         BLOCK 5 — MOYENS DE PAIEMENT
+    ══════════════════════════════════════════ -->
+    <section class="lc-block lc-payment-section" id="paiement">
+      <div class="lc-container">
+
+        <div class="lc-block-header" data-aos="fade-up">
+          <span class="lc-eyebrow">💳 Modes de règlement</span>
+          <h2 class="lc-title">Moyens de Paiement</h2>
+        </div>
+
+        <div class="payment-cards" data-aos="fade-up" data-aos-delay="80">
+
+          <div class="payment-card" id="pay-cb">
+            <div class="payment-card-icon">
+              <!-- Card icon (CB) -->
+              <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="28" rx="4" fill="#1a1a2e"/>
+                <rect y="8" width="40" height="7" fill="#E63946" opacity="0.7"/>
+                <rect x="4" y="18" width="10" height="5" rx="1.5" fill="#f4c84d" opacity="0.9"/>
+                <rect x="26" y="19" width="9" height="3" rx="1" fill="rgba(255,255,255,0.15)"/>
+              </svg>
+            </div>
+            <h3 class="payment-card-title">Carte Bancaire</h3>
+            <p class="payment-card-sub">Visa · Mastercard · CB</p>
+          </div>
+
+          <div class="payment-card" id="pay-cash">
+            <div class="payment-card-icon">
+              <!-- Cash icon -->
+              <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="28" rx="4" fill="#1a2e1a"/>
+                <circle cx="20" cy="14" r="7" fill="#22c55e" opacity="0.15"/>
+                <circle cx="20" cy="14" r="5" fill="rgba(34,197,94,0.25)"/>
+                <text x="20" y="19" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold" font-family="serif">€</text>
+                <circle cx="6" cy="6" r="3" fill="rgba(34,197,94,0.1)"/>
+                <circle cx="34" cy="22" r="3" fill="rgba(34,197,94,0.1)"/>
+              </svg>
+            </div>
+            <h3 class="payment-card-title">Espèces</h3>
+            <p class="payment-card-sub">Pièces &amp; billets · Appoint souhaité</p>
+          </div>
+
+          <div class="payment-card" id="pay-ticket">
+            <div class="payment-card-icon">
+              <!-- Ticket resto icon -->
+              <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="28" rx="4" fill="#1a1a1a"/>
+                <rect x="0" y="0" width="14" height="28" rx="4" fill="#E63946" opacity="0.9"/>
+                <text x="7" y="19" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="sans-serif">TR</text>
+                <rect x="18" y="8" width="16" height="2.5" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="18" y="13" width="11" height="2.5" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="18" y="18" width="14" height="2.5" rx="1" fill="rgba(255,255,255,0.1)"/>
+              </svg>
+            </div>
+            <h3 class="payment-card-title">Tickets Restaurant</h3>
+            <p class="payment-card-sub">Acceptés en livraison dès 15€ · Pas de monnaie rendue</p>
+          </div>
+
+          <div class="payment-card" id="pay-carte-resto">
+            <div class="payment-card-icon">
+              <!-- Carte resto icon -->
+              <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="28" rx="4" fill="#1a1225"/>
+                <rect y="0" width="40" height="10" rx="4" fill="#8b5cf6" opacity="0.7"/>
+                <rect y="6" width="40" height="4" fill="#8b5cf6" opacity="0.7"/>
+                <rect x="4" y="15" width="8" height="5" rx="1" fill="rgba(139,92,246,0.5)"/>
+                <text x="28" y="22" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="7" font-family="sans-serif">Carte Resto</text>
+              </svg>
+            </div>
+            <h3 class="payment-card-title">Carte Restaurant</h3>
+            <p class="payment-card-sub">Swile · Edenred · Sodexo acceptés</p>
+          </div>
+
+        </div>
+
+        <p class="payment-note" data-aos="fade-up">
+          💡 Par mesure de sécurité, nos livreurs ne disposent jamais de plus de <strong>15€</strong> sur eux. Merci de préparer l'appoint lors du paiement en espèces.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+  <StickyMobileBar />
+</BaseLayout>
+
+<script is:inline>
+  (function() {
+    function updateRestaurantStatus() {
+      // Obtenir l'heure actuelle à Paris
+      const parisDateString = new Date().toLocaleString("en-US", {timeZone: "Europe/Paris"});
+      const now = new Date(parisDateString);
+
+      const day = now.getDay(); // 0=dim, 1=lun, 2=mar...6=sam
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const time = h * 60 + m;
+
+      const midi = { open: 11 * 60, close: 14 * 60 + 30 };
+      const soir = { open: 18 * 60, close: 22 * 60 + 30 };
+
+      // Lundi (1) et Dimanche (0) → pas de service midi
+      const midiClosed = (day === 0 || day === 1);
+      const isMidi = !midiClosed && time >= midi.open && time < midi.close;
+      const isSoir = time >= soir.open && time < soir.close;
+      const isOpen = isMidi || isSoir;
+
+      let statusText;
+      if (isOpen) {
+        statusText = isMidi ? 'Ouvert maintenant · Ferme à 14h30' : 'Ouvert maintenant · Ferme à 22h30';
+      } else if (time < soir.open) {
+        statusText = 'Fermé · Ouvre à 18h00';
+      } else {
+        statusText = 'Fermé · Ouvre demain à 11h00';
+      }
+
+      const els = [
+        { dot: document.getElementById('lc-status-dot'), text: document.getElementById('lc-status-text') },
+        { dot: document.getElementById('horaires-dot'), text: document.getElementById('horaires-text') },
+      ];
+
+      els.forEach(({ dot, text }) => {
+        if (!dot || !text) return;
+        if (isOpen) {
+          dot.classList.add('dot--open');
+          dot.classList.remove('dot--closed');
+        } else {
+          dot.classList.add('dot--closed');
+          dot.classList.remove('dot--open');
+        }
+        text.textContent = statusText;
+      });
+
+      // Highlight current day row
+      const dayMap = { 0: 'hr-dim', 1: 'hr-lundi', 2: 'hr-mardi-sam', 3: 'hr-mardi-sam', 4: 'hr-mardi-sam', 5: 'hr-mardi-sam', 6: 'hr-mardi-sam' };
+      
+      // Nettoyer la classe is-today existante
+      Object.values(dayMap).forEach(id => {
+        const row = document.getElementById(id);
+        if (row) row.classList.remove('is-today');
+      });
+
+      const todayRow = document.getElementById(dayMap[day]);
+      if (todayRow) todayRow.classList.add('is-today');
+    }
+
+    // Exécution initiale
+    updateRestaurantStatus();
+
+    // Mise à jour chaque minute (60000 ms)
+    setInterval(updateRestaurantStatus, 60000);
+  })();
+</script>
+
+<style>
+  /* ══════════════════════════════════════════
+     GLOBAL PAGE STYLES
+  ══════════════════════════════════════════ */
+
+  .lc-main {
+    background: #141414;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .lc-hero {
+    position: relative;
+    padding: 9rem 1.5rem 5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38vh;
+  }
+
+  .lc-hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(230,57,70,0.18) 0%, transparent 70%),
+      linear-gradient(180deg, #1a0505 0%, #141414 100%);
+    z-index: 0;
+  }
+
+  .lc-hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/wood-fire-oven.jpg');
+    background-size: cover;
+    background-position: center 40%;
+    opacity: 0.06;
+    z-index: -1;
+  }
+
+  .lc-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .lc-hero-eyebrow {
+    display: block;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.25em;
+    color: #E63946;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .lc-hero-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    color: #fff;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin: 0 0 1rem;
+  }
+
+  .lc-hero-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Container & Layout ── */
+  .lc-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .lc-block {
+    padding: 5rem 0;
+  }
+
+  .lc-divider {
+    max-width: 900px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0.08) 70%, transparent);
+  }
+
+  /* ── Section headers ── */
+  .lc-block-header, .lc-section-top {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .lc-eyebrow {
+    display: block;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.2em;
+    color: #E63946;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .lc-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: #fff;
+    font-weight: 400;
+    margin: 0 0 0.75rem;
+    line-height: 1.1;
+  }
+
+  .lc-desc {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+
+  /* ══════════════════════════════════════════
+     BLOCK 1 — COMMANDER
+  ══════════════════════════════════════════ */
+
+  .lc-commander {
+    background: linear-gradient(180deg, #1a0505 0%, #141414 100%);
+    position: relative;
+  }
+
+  .lc-commander::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(230,57,70,0.4), transparent);
+  }
+
+  .cmdr-phones {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .cmdr-phones { flex-direction: row; gap: 1.25rem; }
+  }
+
+  .cmdr-phone-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: rgba(230,57,70,0.08);
+    border: 1.5px solid rgba(230,57,70,0.35);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cmdr-phone-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(230,57,70,0.12), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .cmdr-phone-btn:hover {
+    border-color: #E63946;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(230,57,70,0.25);
+  }
+  .cmdr-phone-btn:hover::before { opacity: 1; }
+
+  .cmdr-phone-btn--alt {
+    background: rgba(230,57,70,0.05);
+    border-color: rgba(230,57,70,0.22);
+  }
+
+  .cmdr-phone-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: #E63946;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(230,57,70,0.4);
+  }
+  .cmdr-phone-icon svg { width: 1.3rem; height: 1.3rem; stroke: #fff; }
+
+  .cmdr-phone-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .cmdr-phone-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 0.2rem;
+  }
+  .cmdr-phone-number {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .cmdr-phone-arrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.3rem;
+    color: rgba(230,57,70,0.6);
+    transition: transform 0.2s, color 0.2s;
+  }
+  .cmdr-phone-btn:hover .cmdr-phone-arrow {
+    transform: translateX(4px);
+    color: #E63946;
+  }
+
+  /* Status bar */
+  .cmdr-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+  }
+
+  .cmdr-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .cmdr-status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cmdr-status-dot.dot--open {
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+  .cmdr-status-dot.dot--closed { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); }
+
+  .cmdr-status-sep { color: rgba(255,255,255,0.2); }
+  .cmdr-hours-inline {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+
+  /* ══════════════════════════════════════════
+     BLOCK 2 — ZONES
+  ══════════════════════════════════════════ */
+
+  .lc-zones-section { background: #141414; }
+
+  .zones-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .zone-chip {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.82);
+    background: #242424;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.5rem 1.1rem;
+    border-radius: 20px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .zone-chip:hover {
+    background: rgba(230,57,70,0.12);
+    border-color: rgba(230,57,70,0.35);
+    color: #fff;
+  }
+
+  .zones-extra-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #242424;
+    border: 1.5px solid rgba(244,200,77,0.35);
+    border-radius: 14px;
+    padding: 1.25rem 1.75rem;
+    margin: 0 auto 2rem;
+    max-width: 560px;
+    box-shadow: 0 0 30px rgba(244,200,77,0.06);
+  }
+
+  .zones-extra-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .zones-extra-text {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Lato', sans-serif;
+  }
+  .zones-extra-text strong {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f4c84d;
+    margin-bottom: 0.15rem;
+  }
+  .zones-extra-text span {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .zones-min-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .zones-info-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+  }
+  .zones-info-icon { font-size: 1rem; }
+  .zones-info-tag strong { color: rgba(255,255,255,0.82); }
+
+
+  /* ══════════════════════════════════════════
+     BLOCK 3 — HORAIRES
+  ══════════════════════════════════════════ */
+
+  .lc-horaires-section { background: #1A1A1A; }
+
+  /* Live status large */
+  .horaires-live-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .horaires-live-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .horaires-live-dot.dot--open {
+    background: #22c55e;
+    box-shadow: 0 0 0 5px rgba(34,197,94,0.15);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+  .horaires-live-dot.dot--closed { background: #ef4444; box-shadow: 0 0 0 5px rgba(239,68,68,0.1); }
+
+  .horaires-live-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Table */
+  .horaires-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 680px;
+    margin: 0 auto 1.75rem;
+  }
+
+  .horaires-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #242424;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 1.1rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .horaires-row.is-today {
+    border-color: rgba(230,57,70,0.45);
+    background: rgba(230,57,70,0.05);
+    box-shadow: 0 0 20px rgba(230,57,70,0.08);
+  }
+
+  .horaires-row--closed-midi {}
+
+  .horaires-day {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .horaires-day-name {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    min-width: 120px;
+  }
+
+  .horaires-day-badge {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 50px;
+    line-height: 1.4;
+  }
+  .horaires-day-badge--open {
+    background: rgba(34,197,94,0.12);
+    color: #22c55e;
+    border: 1px solid rgba(34,197,94,0.25);
+  }
+  .horaires-day-badge--partial {
+    background: rgba(239,68,68,0.1);
+    color: rgba(239,68,68,0.8);
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+
+  .horaires-times {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .horaires-time {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    white-space: nowrap;
+  }
+  .horaires-time--closed {
+    color: rgba(239,68,68,0.6);
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+  .horaires-sep {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.85rem;
+  }
+
+  .horaires-note {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255,150,100,0.65);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 520px) {
+    .horaires-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .horaires-times { justify-content: flex-start; }
+    .horaires-day-name { min-width: unset; }
+  }
+
+
+  /* ══════════════════════════════════════════
+     BLOCK 4 — NOUS TROUVER
+  ══════════════════════════════════════════ */
+
+  .lc-trouver-section { background: #141414; }
+
+  .trouver-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .trouver-grid { grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: stretch; }
+  }
+
+  /* Address card */
+  .trouver-address-card {
+    background: #1E1E1E;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .trouver-address-icon { font-size: 2rem; }
+
+  .trouver-address-content { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; }
+  .trouver-address-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: #fff;
+    font-weight: 400;
+    margin-bottom: 0.35rem;
+  }
+  .trouver-address-line {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+  .trouver-address-sub { color: rgba(255,255,255,0.38); font-size: 0.82rem; }
+
+  .trouver-directions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    background: #E63946;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+    box-shadow: 0 4px 14px rgba(230,57,70,0.3);
+  }
+  .trouver-directions-btn svg { width: 1rem; height: 1rem; stroke: #fff; }
+  .trouver-directions-btn:hover { background: #c0392b; transform: scale(1.03); }
+
+  /* Map */
+  .trouver-map-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    min-height: 280px;
+    position: relative;
+  }
+
+  .trouver-map-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .trouver-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: none;
+    pointer-events: none;
+  }
+
+  .trouver-map-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.25rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .trouver-map-cta {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(230,57,70,0.9);
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    pointer-events: auto;
+    transition: background 0.2s;
+  }
+  .trouver-map-link:hover .trouver-map-cta { background: #E63946; }
+
+
+  /* ══════════════════════════════════════════
+     BLOCK 5 — PAIEMENT
+  ══════════════════════════════════════════ */
+
+  .lc-payment-section { background: #1A1A1A; }
+
+  .payment-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .payment-cards { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .payment-card {
+    background: #242424;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: center;
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .payment-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(244,200,77,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(244,200,77,0.1);
+  }
+
+  .payment-card-icon svg {
+    width: 60px;
+    height: 42px;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .payment-card-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+  }
+
+  .payment-card-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.38);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .payment-note {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.38);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .payment-note strong { color: rgba(255,255,255,0.65); }
+
+  /* ── Mobile padding for sticky bar ── */
+  @media (max-width: 767px) {
+    .lc-main { padding-bottom: 4rem; }
+  }
+</style>

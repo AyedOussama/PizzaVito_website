@@ -1,0 +1,15 @@
+---
+interface Props {
+  type: 'new' | 'chef';
+}
+
+const { type } = Astro.props;
+const label = type === 'new' ? '★ NEW' : '⭐ Best';
+---
+
+<span
+  class="absolute -top-2 -right-2 z-10 flex items-center justify-center w-12 h-12 rounded-full bg-gold text-gold-dark font-playfair italic text-[0.65rem] font-bold shadow-md -rotate-12"
+  aria-label={type === 'new' ? 'Nouvelle pizza' : 'Spécialité du chef'}
+>
+  {label}
+</span>

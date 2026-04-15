@@ -1,0 +1,173 @@
+---
+import site from '../data/site.json';
+---
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="/images/caractere1.webp" alt="Mascotte Pizza Vito" class="footer-logo-img" />
+        <div class="footer-logo-text-block">
+          <span class="footer-brand-name">Pizza Vito</span>
+          <span class="footer-brand-tag">La qualité, le prix et le bon goût</span>
+        </div>
+        <img src="/images/chef-mascot.png" alt="Chef mascotte" class="footer-logo-img" />
+      </div>
+      <div class="footer-phones">
+        <a href="tel:0130433671" class="footer-phone">📞 01 30 43 36 71</a>
+        <a href="tel:0130609424" class="footer-phone">📞 01 30 60 94 24</a>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Navigation pied de page">
+      <p class="footer-nav-title">Navigation</p>
+      <a href="/" class="footer-nav-link">Accueil</a>
+      <a href="/offres" class="footer-nav-link">Nos Offres</a>
+      <a href="/carte" class="footer-nav-link">La Carte</a>
+      <a href="/livraison-contact" class="footer-nav-link">Livraison & Contact</a>
+      <a href="/mentions-legales" class="footer-nav-link">Mentions Légales</a>
+    </nav>
+
+    <div class="footer-info">
+      <p class="footer-nav-title">Infos pratiques</p>
+      <p class="footer-info-item">📍 4 Avenue des Crespières, 78650 Beynes</p>
+      <p class="footer-info-item">🕐 Midi : {site.hours.lunch}</p>
+      <p class="footer-info-item">🌙 Soir : {site.hours.dinner}</p>
+      <p class="footer-info-item footer-closed">⚠️ {site.hours.closed}</p>
+      <p class="footer-info-item mt-2">🌐 www.pizzavito78.fr</p>
+    </div>
+  </div>
+
+  <!-- Legal disclaimer -->
+  <div class="footer-legal">
+    <p>
+      *Jambon et bacon de dinde. Lardon de veau, chorizo, pepperoni et viande hachée de bœuf.
+      Offres promotionnelles valables dans un rayon de 5 km.
+      Tickets restaurant acceptés (nous ne rendons pas la monnaie).
+      Minimum de livraison {site.delivery.minimum}€. Par mesure de sécurité, nos livreurs n'ont jamais plus de 15€ sur eux, merci de préparer l'appoint.
+      Tarifs sous réserve d'erreur typographique. Photos non contractuelles.
+      <strong>**Offres promotionnelles valables dans un rayon de 5 km, au-delà prix à la carte avec une remise de 10% à partir de 30€ 7j/7.</strong>
+    </p>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p>© 2026 Pizza Vito · Tous droits réservés ·
+      <a href="/mentions-legales" class="footer-bottom-link">Mentions légales</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #141414;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-top {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-top { grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; }
+  }
+
+  /* Brand */
+  .footer-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .footer-logo-img { width: 2.8rem; height: 2.8rem; object-fit: contain; }
+  .footer-logo-text-block { display: flex; flex-direction: column; }
+  .footer-brand-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #c7221b;
+    -webkit-text-stroke: 1px #f4c84d;
+    line-height: 1.1;
+  }
+  .footer-brand-tag {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .footer-phones { display: flex; flex-direction: column; gap: 0.4rem; }
+  .footer-phone {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f4c84d;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-phone:hover { color: #fff; }
+
+  /* Nav */
+  .footer-nav { display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-nav-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.5rem;
+  }
+  .footer-nav-link {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+    padding: 0.1rem 0;
+  }
+  .footer-nav-link:hover { color: #f4c84d; }
+
+  /* Info */
+  .footer-info { display: flex; flex-direction: column; gap: 0.35rem; }
+  .footer-info-item {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.87rem;
+    color: rgba(255,255,255,0.58);
+    line-height: 1.5;
+  }
+  .footer-closed { color: rgba(255,150,100,0.7); }
+
+  /* Legal */
+  .footer-legal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-family: 'Lato', sans-serif;
+    font-size: 1.52rem;
+    color: rgba(255, 255, 255, 0.3);
+    line-height: 1.7;
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+    background: #9e2016;
+    padding: 0.875rem 1.5rem;
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .footer-bottom-link {
+    color: rgba(255,255,255,0.85);
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+  .footer-bottom-link:hover { color: #fff; }
+</style>

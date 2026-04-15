@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.pizzavito78.fr/sitemap.xml

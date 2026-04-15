@@ -1,0 +1,284 @@
+---
+// Exactement les 5 pizzas de la photo : Reine, 4 Fromages, Cannibale, Royale, Orientale
+const pizzas = [
+  {
+    id: 6,
+    name: 'Reine',
+    ingr: 'S. tomate, double mozza, jambon, champignons',
+    price: '11,00',
+    img: '/images/pizza-reine.png',
+    badge: 'best',
+    isNew: false,
+  },
+  {
+    id: 13,
+    name: '4 Fromages',
+    ingr: 'S. tomate ou crème, assortiment 4 fromages',
+    price: '11,00',
+    img: '/images/pizza-4fromages.png',
+    badge: 'best',
+    isNew: false,
+  },
+  {
+    id: 17,
+    name: 'Cannibale',
+    ingr: 'S. tomate, viande hachée, chorizo, merguez, oignons',
+    price: '11,00',
+    img: '/images/pizza-cannibale.png',
+    badge: 'best',
+    isNew: false,
+  },
+  {
+    id: 20,
+    name: 'Royale',
+    ingr: 'S. tomate, mozza, poulet, viande hachée, merguez',
+    price: '11,00',
+    img: '/images/pizza-royale.png',
+    badge: 'new',
+    isNew: true,
+  },
+  {
+    id: 8,
+    name: 'Orientale',
+    ingr: 'S. tomate, mozza, merguez, poivrons, oignons, œuf',
+    price: '11,00',
+    img: '/images/pizza-orientale.png',
+    badge: 'best',
+    isNew: false,
+  },
+];
+---
+
+<section class="bs-section" id="bestsellers">
+  <div class="bs-inner">
+
+    <div class="bs-header">
+      <h2 class="bs-title">Les Plus Demandées <span aria-hidden="true">🔥</span></h2>
+      <p class="bs-sub">Les incontournables de notre carte, choisis par nos clients</p>
+    </div>
+
+    <!-- Rangée 5 cartes côte à côte -->
+    <div class="bs-row">
+      {pizzas.map((p, i) => (
+        <a href="/carte#pizzas" class="bs-card" id={`bs-card-${i}`} aria-label={`Voir la pizza ${p.name}`}>
+          <!-- Badge coin supérieur gauche -->
+          {p.badge === 'best' && (
+            <span class="bs-badge bs-badge--best">⭐ BEST</span>
+          )}
+          {p.badge === 'new' && (
+            <span class="bs-badge bs-badge--new">✨ NOUVEAU</span>
+          )}
+
+          <!-- Photo ronde -->
+          <div class="bs-circle">
+            <img
+              src={p.img}
+              alt={`Pizza ${p.name}`}
+              class="bs-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- Nom -->
+          <h3 class="bs-name">{p.name}</h3>
+
+          <!-- Ingrédients -->
+          <p class="bs-ingr">{p.ingr}</p>
+
+          <!-- Prix — format : dès X,XX€ -->
+          <div class="bs-price-badge">
+            <span class="bs-price-label">dès</span>
+            <span class="bs-price">{p.price}€</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="bs-cta-row">
+      <a href="/carte#pizzas" class="bs-cta" id="bs-voir-carte">
+        Voir toutes nos pizzas →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .bs-section {
+    padding: 5rem 1.5rem 5.5rem;
+    position: relative;
+    /* Texture unifiée : Grain SVG feTurbulence + halo brun chaud (four à bois) */
+    background-color: #111010;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend mode='multiply'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.18'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(80,40,15,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 100% 100%, rgba(60,25,10,0.12) 0%, transparent 55%),
+      linear-gradient(160deg, #161210 0%, #0e0c0b 50%, #131110 100%);
+    background-size: 300px 300px, 100% 100%, 100% 100%, 100% 100%;
+  }
+
+  .bs-inner { max-width: 1200px; margin: 0 auto; }
+
+  /* Header */
+  .bs-header { text-align: center; margin-bottom: 3rem; }
+  .bs-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: #fff;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .bs-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── Row 5 colonnes ── */
+  .bs-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.75rem;
+  }
+
+  @media (max-width: 900px)  { .bs-row { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 580px)  { .bs-row { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; } }
+
+  /* ── Card ── */
+  .bs-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: #242424;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 1.75rem 1rem 1.25rem;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s, box-shadow 0.3s;
+  }
+  .bs-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(230,57,70,0.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(230,57,70,0.15);
+  }
+
+  /* Badge */
+  .bs-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 50px;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .bs-badge--best { background: #E63946; color: #fff; }
+  .bs-badge--new  { background: #f59e0b; color: #141414; }
+
+  /* Cercle photo */
+  .bs-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid rgba(230,57,70,0.55);
+    flex-shrink: 0;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s;
+  }
+  .bs-card:hover .bs-circle {
+    transform: scale(1.07);
+    border-color: #f4c84d;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 0 4px rgba(244,200,77,0.12);
+  }
+  .bs-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .bs-card:hover .bs-img { transform: scale(1.08); }
+
+  /* Nom */
+  .bs-name {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.15rem;
+    color: #fff;
+    font-weight: 400;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  /* Ingrédients */
+  .bs-ingr {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    line-height: 1.45;
+    flex: 1;
+  }
+
+  /* Prix */
+  .bs-price-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    background: rgba(244,200,77,0.1);
+    border: 1.5px solid rgba(244,200,77,0.28);
+    border-radius: 50px;
+    padding: 0.3rem 1.1rem;
+    margin-top: 0.25rem;
+  }
+  .bs-price-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+  }
+  .bs-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.45rem;
+    color: #f4c84d;
+    line-height: 1;
+  }
+
+  /* CTA */
+  .bs-cta-row { text-align: center; }
+  .bs-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    background: #E63946;
+    padding: 0.82rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(230,57,70,0.3);
+  }
+  .bs-cta:hover { background: #c0392b; transform: scale(1.03); }
+
+  /* Responsive image reduction */
+  @media (max-width: 900px) {
+    .bs-circle { width: 130px; height: 130px; }
+    .bs-name { font-size: 1rem; }
+  }
+  @media (max-width: 580px) {
+    .bs-circle { width: 110px; height: 110px; }
+    .bs-name { font-size: 0.95rem; }
+    .bs-ingr { font-size: 0.7rem; }
+    .bs-card { padding: 1.25rem 0.75rem 1rem; }
+  }
+</style>

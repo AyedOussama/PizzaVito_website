@@ -1,0 +1,220 @@
+{
+  "panizzas": {
+    "title": "Panizzas (soufflées)",
+    "description": "Faite avec pâte à pizza + mozzarella + un ingrédient au choix",
+    "priceEmporter": 9.00,
+    "priceLivraison": 10.00,
+    "items": [
+      "Poulet",
+      "Thon",
+      "Chèvre miel",
+      "Jambon",
+      "3 fromages",
+      "Viande hachée"
+    ]
+  },
+  "paninis": {
+    "title": "Paninis + frites",
+    "priceEmporter": 7.00,
+    "priceLivraison": 8.00,
+    "items": [
+      "Poulet",
+      "Thon",
+      "3 fromages",
+      "Chèvre miel",
+      "Jambon",
+      "Viande hachée",
+      "Merguez",
+      "Nutella banane"
+    ]
+  },
+  "sandwichs": {
+    "title": "Nos Sandwichs",
+    "supplementNote": "Supplément viande 2€ · Supplément cheese 1€",
+    "items": [
+      {
+        "name": "Sandwich Steak",
+        "description": "3 steaks + 3 cheese + crudités",
+        "priceEmporter": 8.50,
+        "priceLivraison": 9.00
+      },
+      {
+        "name": "Sandwich Escalope",
+        "description": "Escalope + crudités",
+        "priceEmporter": 8.50,
+        "priceLivraison": 9.00
+      },
+      {
+        "name": "Sandwich Tikka",
+        "description": "Tikka + crudités",
+        "priceEmporter": 8.50,
+        "priceLivraison": 9.00
+      },
+      {
+        "name": "Sandwich Kebab",
+        "description": "Kebab + crudités",
+        "priceEmporter": 8.50,
+        "priceLivraison": 9.00
+      }
+    ]
+  },
+  "burgers": {
+    "title": "Nos Burgers + frites",
+    "items": [
+      {
+        "name": "Double Burger",
+        "description": "2 steaks + 3 cheese + crudités",
+        "priceEmporter": 7.50,
+        "priceLivraison": 8.00
+      },
+      {
+        "name": "Royale Burger",
+        "description": "2 steaks + 1 œuf + 3 cheese + crudités",
+        "priceEmporter": 8.50,
+        "priceLivraison": 9.50
+      },
+      {
+        "name": "Royal Bacon",
+        "description": "2 steaks + 4 cheese + 1 œuf + crudités",
+        "priceEmporter": 9.50,
+        "priceLivraison": 10.50
+      }
+    ]
+  },
+  "tacos": {
+    "title": "Nos Tacos à la Lyonnaise",
+    "note": "Servis avec fromage : cheddar, raclette ou chèvre",
+    "viandes": ["Viande kebab", "Escalope", "Poulet", "Merguez", "Nuggets"],
+    "items": [
+      {
+        "name": "Tacos M",
+        "description": "1 viande au choix",
+        "price": 9.50
+      },
+      {
+        "name": "Tacos L",
+        "description": "2 viandes au choix",
+        "price": 11.00
+      },
+      {
+        "name": "Tacos XL",
+        "description": "3 viandes au choix",
+        "price": 13.00
+      }
+    ]
+  },
+  "croqueMonsieur": {
+    "title": "Nos Croques-Monsieur + frites",
+    "description": "Emmental + cheddar + 1 viande au choix",
+    "priceEmporter": 7.50,
+    "priceLivraison": 8.50,
+    "items": [
+      "Poulet",
+      "Jambon",
+      "Viande hachée",
+      "Bacon"
+    ]
+  },
+  "texMex": {
+    "title": "Tex Mex",
+    "items": [
+      {
+        "name": "8 Chickens ou Nuggets + Potatoes",
+        "price": 7.50
+      },
+      {
+        "name": "12 Chickens ou Nuggets + Potatoes",
+        "price": 10.00
+      },
+      {
+        "name": "8 Mozzarella Sticks",
+        "price": 7.00
+      },
+      {
+        "name": "10 Onions Rings",
+        "price": 6.00
+      },
+      {
+        "name": "Potatoes / Frites",
+        "price": 5.00
+      }
+    ]
+  },
+  "salades": {
+    "title": "Salades",
+    "price": 8.00,
+    "items": [
+      {
+        "name": "Fermière",
+        "ingredients": "Salade verte, tomate, poulet, pommes de terre, crème fraîche, olives"
+      },
+      {
+        "name": "Chef",
+        "ingredients": "Salade verte, tomate, poulet, chèvre sur toast"
+      },
+      {
+        "name": "Vito",
+        "ingredients": "Salade verte, tomate, thon, pommes de terre, maïs"
+      },
+      {
+        "name": "Grec",
+        "ingredients": "Salade verte, tomate, feta, olives, maïs, concombres"
+      }
+    ]
+  },
+  "boissons": {
+    "title": "Boissons",
+    "items": [
+      {
+        "name": "Boisson 33cl",
+        "price": 2.00
+      },
+      {
+        "name": "Eau 50cl",
+        "price": 2.00
+      },
+      {
+        "name": "Bouteille 1,5L",
+        "price": 4.00
+      },
+      {
+        "name": "Bouteille 2L",
+        "price": 4.50
+      }
+    ]
+  },
+  "desserts": {
+    "title": "Desserts",
+    "items": [
+      {
+        "name": "Brownie",
+        "price": 3.00
+      },
+      {
+        "name": "Tarte aux daims",
+        "price": 3.50
+      },
+      {
+        "name": "Tarte aux pommes",
+        "price": 3.00
+      },
+      {
+        "name": "Tiramisu",
+        "price": 3.50
+      }
+    ]
+  },
+  "glaces": {
+    "title": "Glaces Häagen-Dazs",
+    "items": [
+      {
+        "name": "Pot 500ml",
+        "price": 9.00
+      },
+      {
+        "name": "Pot 100ml",
+        "price": 4.00
+      }
+    ]
+  }
+}

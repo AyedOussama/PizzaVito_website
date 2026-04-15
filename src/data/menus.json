@@ -1,0 +1,88 @@
+{
+  "menuMidi": {
+    "title": "Menu Midi — La Folie !!!",
+    "badge": "🌞 Tous les midis c'est la folie !!!",
+    "items": [
+      {
+        "image": "/images/menu-pizza-senior.png",
+        "description": "1 Pizza Sénior + boisson 33cl",
+        "price": 14.50
+      },
+      {
+        "image": "/images/menu-pizza-junior.png",
+        "description": "1 Pizza Junior + boisson 33cl",
+        "price": 11.00
+      },
+      {
+        "image": "/images/menu-pizza-mega.png",
+        "description": "1 Pizza Méga + Coca 1,5L",
+        "price": 20.00
+      },
+      {
+        "image": "/images/menu-groupe.png",
+        "description": "Menu Groupe : 3 Pizzas Sénior + Coca 1,5L",
+        "price": 36.00
+      },
+      {
+        "image": "/images/menu-panini.png",
+        "description": "1 Panini + boisson 33cl",
+        "price": 9.50
+      },
+      {
+        "image": "/images/menu-tacos.png",
+        "description": "1 Tacos M + boisson 33cl",
+        "price": 9.50
+      },
+      {
+        "image": "/images/menu-burger.png",
+        "description": "1 Burger + boisson 33cl",
+        "price": 9.00
+      },
+      {
+        "image": "/images/menu-croque.png",
+        "description": "1 Croque-Monsieur + boisson 33cl",
+        "price": 10.50
+      }
+    ]
+  },
+  "happyDays": {
+    "title": "Happy Days",
+    "description": "Toutes les pizzas Sénior à 12,90€ au lieu de 16€",
+    "conditions": "Le lundi et mardi · À emporter et en livraison",
+    "originalPrice": 16.00,
+    "promoPrice": 12.90
+  },
+  "formules": [
+    {
+      "name": "Menu Fiesta",
+      "description": "3 pizzas achetées → 4ème à 1,00€*",
+      "note": "*sur Sénior et Méga",
+      "price": null,
+      "featured": true
+    },
+    {
+      "name": "Menu Vito",
+      "description": "2 Pizzas Junior ou 1 Méga + 2 canettes",
+      "price": 21.00,
+      "featured": false
+    },
+    {
+      "name": "Menu Sénior",
+      "description": "2 Pizzas Sénior + 2 canettes",
+      "price": 29.50,
+      "featured": false
+    },
+    {
+      "name": "Menu Régal",
+      "description": "3 Pizzas Junior ou 3 Panizzas + Coca",
+      "price": 29.50,
+      "featured": false
+    },
+    {
+      "name": "Menu Familial",
+      "description": "2 Pizzas Méga ou 4 Pizzas Junior + Coca",
+      "price": 39.50,
+      "featured": false
+    }
+  ]
+}
